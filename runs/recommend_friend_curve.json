@@ -1,0 +1,43 @@
+{
+  "name": "friend_curve_auto",
+  "live": false,
+  "equity0": 4500,
+  "period": "2026-06-01 → ~8月初",
+  "user_confirmed": {
+    "metric": "账户权益日收益率",
+    "deposits": "无出入金",
+    "execution": "策略自动跑"
+  },
+  "search": {
+    "ETH_soft_avg_grid": {
+      "cfgs": 440,
+      "friend_like_hits": 0,
+      "near_hits": 0,
+      "best_green_rate": 59.4,
+      "best_avg_day_ret": "~0–0.3%（多数配置日均为负或接近0）",
+      "best_red_days": "仍约28–30/69天"
+    },
+    "XAU_DNA_orb_prior": {
+      "note": "激进仓位有单日均可达~4%，但绿盘率仅~67%，红盘约15天，单日可亏数千U"
+    }
+  },
+  "verdict": "在已确认「权益日收益 + 无出入金 + 全自动」后，用 ETH 软补仓大网格 + 既有 XAU DNA，仍找不到能复现「日均约5%且几乎全日绿」的规则策略。",
+  "implication": [
+    "更像未公开的黑盒/做市/套利/多账户对倒展示，而不是我们这种可回测的单标的趋势/突破规则",
+    "或使用了与 OKX Maker 永续完全不同的费率、标的集合、持仓结构",
+    "仅凭描述无法从公共行情反推出同等曲线"
+  ],
+  "what_we_can_run_instead": {
+    "name": "XAU DNA ORB 均衡档",
+    "risk_frac": 0.04,
+    "lever": 10,
+    "margin_cap": 0.65,
+    "expect": "可自动跑、长周期相对稳；不是朋友那种日曲线"
+  },
+  "need_from_friend_to_clone": [
+    "策略逻辑或参数（或至少交易所成交明细 CSV）",
+    "交易标的列表与杠杆/保证金模式",
+    "是否含资金费/返佣/子账户归集"
+  ],
+  "detail": "runs/search_friend_curve.json"
+}

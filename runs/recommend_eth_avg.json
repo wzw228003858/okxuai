@@ -1,0 +1,160 @@
+{
+  "name": "eth_avg_profit_20pd",
+  "inst_id": "ETH-USDT-SWAP",
+  "target": "日均>=20单且回测盈利",
+  "best": {
+    "kind": "soft",
+    "soft": 3.5,
+    "cool": 1,
+    "hold": 180,
+    "fee": 0.0002,
+    "n": 302,
+    "per_day": 21.57,
+    "win": 83.77,
+    "pnl": 30.24,
+    "dd": 6.05
+  },
+  "rules": {
+    "entry": "1m EMA/动量 either；无高周期过滤（频率优先）",
+    "tp": "层止盈5；可加 soft_tp 提前止盈",
+    "sl": "满4份才按均价止损",
+    "add": "等额补仓，逆势每10点，最多3次；空位可再补",
+    "hold": "超时强平",
+    "fee_note": "必须 Maker 为主；taker 万5 下难同时满足20单+盈利"
+  },
+  "params": {
+    "add_pts": 10,
+    "tp_pts": 5,
+    "sl_pts": 20,
+    "max_adds": 3,
+    "soft_tp": 3.5,
+    "max_hold": 180,
+    "cool": 1,
+    "m1": "either",
+    "fee_assume": 0.0002,
+    "lever": 10
+  },
+  "backtest_14d": {
+    "pnl": 30.24,
+    "per_day": 21.57,
+    "win": 83.77,
+    "dd": 6.05
+  },
+  "backtest_30d": {
+    "best_name": "soft4.5_c1_h150_maker",
+    "pnl": 71.5,
+    "per_day": 21.1,
+    "win": 77.8,
+    "dd": 9.3,
+    "note": "详见 runs/backtest_eth_profit_1m.json；原14d最优 soft3.5/h180 一月仍+58U"
+  },
+  "live": false,
+  "live_cfg": {
+    "weekend_only": true,
+    "seed_equity": 500,
+    "max_margin_usdt": 500,
+    "lever": 10,
+    "soft_tp": 3.5,
+    "add_pts": 10,
+    "tp_pts": 5,
+    "sl_pts": 20,
+    "max_adds": 3,
+    "max_hold_sec": 10800,
+    "cooldown_sec": 60,
+    "poll_sec": 12,
+    "m1": "either",
+    "risk_frac": 0.03,
+    "margin_cap_frac": 0.15,
+    "daily_loss_frac": 0.06,
+    "max_trades_day": 40,
+    "note": "北京时间周六日才开单；周一前自动平仓。目标~20单/天吃 soft_tp=3.5 小利。"
+  },
+  "alts": [
+    {
+      "kind": "soft",
+      "soft": 4.5,
+      "cool": 1,
+      "hold": 150,
+      "fee": 0.0002,
+      "n": 281,
+      "per_day": 20.07,
+      "win": 76.87,
+      "pnl": 21.96,
+      "dd": 10.54
+    },
+    {
+      "kind": "soft",
+      "soft": 3.5,
+      "cool": 1,
+      "hold": 180,
+      "fee": 0.00025,
+      "n": 302,
+      "per_day": 21.57,
+      "win": 83.11,
+      "pnl": 20.55,
+      "dd": 7.11
+    },
+    {
+      "kind": "soft",
+      "soft": 4.5,
+      "cool": 1,
+      "hold": 150,
+      "fee": 0.00025,
+      "n": 281,
+      "per_day": 20.07,
+      "win": 76.87,
+      "pnl": 13.4,
+      "dd": 11.38
+    },
+    {
+      "kind": "soft",
+      "soft": 3.5,
+      "cool": 1,
+      "hold": 150,
+      "fee": 0.0002,
+      "n": 333,
+      "per_day": 23.79,
+      "win": 81.08,
+      "pnl": 13.09,
+      "dd": 6.94
+    },
+    {
+      "kind": "soft",
+      "soft": 3.5,
+      "cool": 1,
+      "hold": 180,
+      "fee": 0.0003,
+      "n": 302,
+      "per_day": 21.57,
+      "win": 83.11,
+      "pnl": 10.86,
+      "dd": 8.17
+    },
+    {
+      "kind": "base",
+      "tp": 5,
+      "sl": 20,
+      "cool": 3,
+      "hold": 100,
+      "fee": 0.0002,
+      "m1": "ema",
+      "n": 314,
+      "per_day": 22.43,
+      "win": 65.92,
+      "pnl": 5.68,
+      "dd": 8.08
+    },
+    {
+      "kind": "soft",
+      "soft": 4.0,
+      "cool": 1,
+      "hold": 150,
+      "fee": 0.0002,
+      "n": 311,
+      "per_day": 22.21,
+      "win": 78.14,
+      "pnl": 5.21,
+      "dd": 8.23
+    }
+  ]
+}

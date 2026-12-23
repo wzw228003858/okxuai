@@ -1,0 +1,30 @@
+---
+description: 回测宇宙必须用全币种 USDT-SWAP，禁止缩成小名单
+alwaysApply: true
+---
+
+# 回测宇宙：全币种
+
+OKXUAI / board-crush 回测的 **K 线宇宙 = 交易所当前 live USDT-SWAP ∩ 本地 1H 缓存**（`data/candles/*_USDT_SWAP_1H.json`），**禁止**只用 40 个缓存币、人工小名单、或先截成 Top250 再回测。
+
+## 必须
+
+- **每次开跑先对齐交易所**：`load_panel_wide()` 调用 `ensure_missing_usdt_swap_1h()`（刷新 instruments、补缺本地 1H）；`fill_candles_2021_now` 默认 `--refresh-universe`
+- 用 `load_panel_wide()`（或等价：扫全市场 1H 缓存）
+- 上榜仍按当时 open-Nh **在全宇宙里排序**，再用 live 同款 gate（disp / min_vol / abs_ret）
+- **当时流动性 Top250**：全宇宙扫完后，按**该小时开盘时可知**的过去 24h 1H `volCcyQuote` 成交额排序截 Top250（`board_open_nh` / live `board_rank_1h`），再在池内做涨跌幅榜
+- 新币、山寨只要当时有 K、过 gate，就必须能进候选；不要因为「历史不够 2500 根」直接踢出宇宙
+- 仅允许极短下限（例如几十根）以免空文件；不得用「只要跑得动的老币」当宇宙
+- 离线可设 `BT_SKIP_UNIVERSE_SYNC=1`；不得长期靠过期 `universe_all_usdt_swap.json` 当盘
+
+## 禁止
+
+- `universe_n=40` 当主回测盘
+- 先按今日流动性 Top250 裁盘再回放历史（那是前视）
+- 黑名单之外再偷偷砍宇宙
+- 用「本地碰巧有哪些文件」当宇宙却从不刷新 instruments（新上币漏盘）
+- 实盘用 ticker `volCcy24h` Top250 当入场宇宙，而 BT 用 1H quote-vol Top250（口径分裂）
+
+## 和实盘
+
+**同一口径**：当时流动性 Top250 = 整点冻结的 trailing 24h **1H quote-vol** Top250（`board_rank_1h` / `board_open_nh`），不是 ticker 临时榜。实盘 F（anytime + hour freeze）默认走这条；禁止再把「live=ticker Top250 / BT=全宇宙近似」当主叙事。

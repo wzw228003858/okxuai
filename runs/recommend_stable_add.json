@@ -1,0 +1,75 @@
+{
+  "name": "stable_add_500",
+  "live": false,
+  "equity0": 500.0,
+  "asset": "ETH",
+  "inst_id": "ETH-USDT-SWAP",
+  "params": {
+    "bias": "none",
+    "soft_tp": 4.0,
+    "tp_pts": 6.0,
+    "add_pts": 20.0,
+    "sl_pts": 20.0,
+    "max_adds": 3,
+    "max_hold": 150,
+    "cool": 2,
+    "risk_frac": 0.005,
+    "margin_cap_frac": 0.08,
+    "m1": "ema",
+    "fee": 0.0002
+  },
+  "backtest": {
+    "14d": {
+      "n": 283,
+      "per_day": 20.21,
+      "win": 74.2,
+      "pnl": 4.28,
+      "dd": 3.46
+    },
+    "30d": {
+      "n": 617,
+      "per_day": 20.57,
+      "win": 73.91,
+      "pnl": 19.47,
+      "dd": 3.36
+    },
+    "60d": {
+      "n": 1293,
+      "per_day": 21.55,
+      "win": 75.95,
+      "pnl": 11.92,
+      "dd": 7.24
+    },
+    "90d": {
+      "n": 2042,
+      "per_day": 22.69,
+      "win": 77.03,
+      "pnl": -6.38,
+      "dd": 11.85
+    },
+    "180d": {
+      "n": 4586,
+      "per_day": 25.48,
+      "win": 80.9,
+      "pnl": 220.11,
+      "dd": 8.23
+    },
+    "365d": {
+      "n": 13665,
+      "per_day": 37.44,
+      "win": 87.04,
+      "pnl": 1084.86,
+      "dd": 11.29
+    },
+    "all": {
+      "n": 15990,
+      "per_day": 38.06,
+      "win": 87.45,
+      "pnl": 1225.5,
+      "dd": 13.84
+    }
+  },
+  "allows_adds": true,
+  "no_daily_quota": true,
+  "note": "Year-stable soft/add search; Maker fee assumed."
+}

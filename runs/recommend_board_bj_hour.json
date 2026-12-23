@@ -1,0 +1,215 @@
+{
+  "name": "board_bj_hour_compare",
+  "live": false,
+  "question": "打榜时间从0点延后到北京时间1点是否更好？",
+  "volume_gates": {
+    "min_avg_90d": 5000000.0,
+    "min_24h_at_board": 8000000.0
+  },
+  "best_bj00": {
+    "kind": "crush_short_lose",
+    "top_n": 1,
+    "exit": "hold_to_next_board",
+    "windows": {
+      "30d": {
+        "n_days": 30,
+        "n": 30,
+        "per_day": 1.0,
+        "win": 56.67,
+        "pnl": 980.58,
+        "ret_pct": 196.12,
+        "dd": 18.8,
+        "equity1": 1480.58
+      },
+      "60d": {
+        "n_days": 60,
+        "n": 60,
+        "per_day": 1.0,
+        "win": 60.0,
+        "pnl": 2305.12,
+        "ret_pct": 461.02,
+        "dd": 90.51,
+        "equity1": 2805.12
+      },
+      "90d": {
+        "n_days": 90,
+        "n": 90,
+        "per_day": 1.0,
+        "win": 62.22,
+        "pnl": 2917.79,
+        "ret_pct": 583.56,
+        "dd": 40.67,
+        "equity1": 3417.79
+      },
+      "180d": {
+        "n_days": 180,
+        "n": 180,
+        "per_day": 1.0,
+        "win": 60.0,
+        "pnl": 3296.25,
+        "ret_pct": 659.25,
+        "dd": 209.23,
+        "equity1": 3796.25
+      }
+    },
+    "green_all": true
+  },
+  "best_bj01": {
+    "kind": "crush_short_lose",
+    "top_n": 1,
+    "exit": "hold_to_next_board",
+    "windows": {
+      "30d": {
+        "n_days": 30,
+        "n": 30,
+        "per_day": 1.0,
+        "win": 70.0,
+        "pnl": 1131.35,
+        "ret_pct": 226.27,
+        "dd": 15.21,
+        "equity1": 1631.35
+      },
+      "60d": {
+        "n_days": 60,
+        "n": 60,
+        "per_day": 1.0,
+        "win": 68.33,
+        "pnl": 2691.15,
+        "ret_pct": 538.23,
+        "dd": 67.03,
+        "equity1": 3191.15
+      },
+      "90d": {
+        "n_days": 90,
+        "n": 90,
+        "per_day": 1.0,
+        "win": 68.89,
+        "pnl": 3116.7,
+        "ret_pct": 623.34,
+        "dd": 36.21,
+        "equity1": 3616.7
+      },
+      "180d": {
+        "n_days": 180,
+        "n": 180,
+        "per_day": 1.0,
+        "win": 65.0,
+        "pnl": 2761.75,
+        "ret_pct": 552.35,
+        "dd": 267.7,
+        "equity1": 3261.75
+      }
+    },
+    "green_all": true
+  },
+  "compare_fade_crush_top3": {
+    "crush_short_lose": {
+      "0": {
+        "60d": {
+          "n_days": 60,
+          "n": 60,
+          "per_day": 1.0,
+          "win": 65.0,
+          "pnl": 835.69,
+          "ret_pct": 167.14,
+          "dd": 32.68,
+          "equity1": 1335.69
+        },
+        "180d": {
+          "n_days": 180,
+          "n": 180,
+          "per_day": 1.0,
+          "win": 57.22,
+          "pnl": 1420.16,
+          "ret_pct": 284.03,
+          "dd": 80.12,
+          "equity1": 1920.16
+        },
+        "green_all": true
+      },
+      "1": {
+        "60d": {
+          "n_days": 60,
+          "n": 60,
+          "per_day": 1.0,
+          "win": 60.0,
+          "pnl": 1117.17,
+          "ret_pct": 223.43,
+          "dd": 25.56,
+          "equity1": 1617.17
+        },
+        "180d": {
+          "n_days": 180,
+          "n": 180,
+          "per_day": 1.0,
+          "win": 55.0,
+          "pnl": 1580.82,
+          "ret_pct": 316.16,
+          "dd": 127.18,
+          "equity1": 2080.82
+        },
+        "green_all": true
+      }
+    },
+    "fade_short_gain": {
+      "0": {
+        "60d": {
+          "n_days": 60,
+          "n": 60,
+          "per_day": 1.0,
+          "win": 55.0,
+          "pnl": 222.98,
+          "ret_pct": 44.6,
+          "dd": 31.63,
+          "equity1": 722.98
+        },
+        "180d": {
+          "n_days": 180,
+          "n": 180,
+          "per_day": 1.0,
+          "win": 48.89,
+          "pnl": -340.86,
+          "ret_pct": -68.17,
+          "dd": 145.26,
+          "equity1": 159.14
+        },
+        "green_all": false
+      },
+      "1": {
+        "60d": {
+          "n_days": 60,
+          "n": 60,
+          "per_day": 1.0,
+          "win": 45.0,
+          "pnl": 224.69,
+          "ret_pct": 44.94,
+          "dd": 31.67,
+          "equity1": 724.69
+        },
+        "180d": {
+          "n_days": 180,
+          "n": 180,
+          "per_day": 1.0,
+          "win": 45.56,
+          "pnl": -143.8,
+          "ret_pct": -28.76,
+          "dd": 106.63,
+          "equity1": 356.2
+        },
+        "green_all": false
+      }
+    }
+  },
+  "verdict": "bj01_no_clear_edge",
+  "summary_zh": {
+    "setup": "1H对齐北京时间；成交额门：均量≥500万U + 过去24h≥800万U；持有到下一次打榜开盘",
+    "fade_short_gain_top3": "0点与1点在180天都亏；1点略亏得少一点（-144 vs -341），仍不稳",
+    "crush_short_lose_top3": "1点近60天更好（+1117/dd26% vs +836/dd33%），但180天回撤更大（127% vs 80%）",
+    "conclusion": "延后到1点没有稳定改善；短窗偶发更好，长窗回撤仍大，不能当稳健策略"
+  },
+  "detail": "D:\\okxuai\\runs\\backtest_board_bj_hour.json",
+  "green_all_counts": {
+    "bj00": 6,
+    "bj01": 8
+  }
+}

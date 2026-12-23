@@ -1,0 +1,62 @@
+{
+  "deny": false,
+  "sizing": "equity*0.95/6 compound",
+  "rules": {
+    "with_window": "止盈/止损后都等下一小时",
+    "no_window_sl_cool_1h": "止盈可同小时按触发价再开；某币 SL 后 1 小时内不重开该币，其它币照开"
+  },
+  "fixed_last_1y": {
+    "with_window": {
+      "equity0": 500.0,
+      "equity_end": 44409.81,
+      "pnl": 43909.81,
+      "ret_pct": 8781.96,
+      "dd": 90.49,
+      "min_eq": 216.04,
+      "blew": false,
+      "blew_day": null,
+      "n_enter": 5384,
+      "n_exit": 5382,
+      "n_tp": 4054,
+      "n_sl": 946,
+      "n_maxhold": 380,
+      "n_skip_cool": 833,
+      "n_skip_sl_cool": 0,
+      "n_refill_mid": 0,
+      "win_exit_pct": 76.5,
+      "mode": "with_window",
+      "range": "2025-08-10->2026-08-10",
+      "m1_fetch": 0,
+      "m1_fail": 0
+    },
+    "no_window_sl_cool_1h": {
+      "equity0": 500.0,
+      "equity_end": 38.37,
+      "pnl": -461.63,
+      "ret_pct": -92.33,
+      "dd": 93.28,
+      "min_eq": 38.37,
+      "blew": false,
+      "blew_day": null,
+      "n_enter": 442,
+      "n_exit": 442,
+      "n_tp": 281,
+      "n_sl": 83,
+      "n_maxhold": 78,
+      "n_skip_cool": 78,
+      "n_skip_sl_cool": 5,
+      "n_refill_mid": 198,
+      "win_exit_pct": 66.5,
+      "mode": "no_window_sl_cool_1h",
+      "range": "2025-08-10->2026-08-10",
+      "m1_fetch": 364,
+      "m1_fail": 0
+    }
+  },
+  "m1": {
+    "fetch": 364,
+    "hit": 0,
+    "fail": 0
+  },
+  "verdict": "1y with_window pnl=+43909.8 dd=90.5 ent=5384 | no_window_sl_cool_1h pnl=-461.6 dd=93.3 ent=442 mid=198 skip_sl1h=5 | Δpnl=-44371.4"
+}

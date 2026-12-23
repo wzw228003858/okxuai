@@ -1,0 +1,85 @@
+{
+  "name": "xau_orb_dna_1y",
+  "live": false,
+  "inst_id": "XAU-USDT-SWAP",
+  "equity0": 500,
+  "pick": "dna_full",
+  "rules": [
+    "伦敦ORB + 1H方向过滤（原策略）",
+    "区间宽度 ≥ 5 点",
+    "禁止 UTC 10 开仓",
+    "突破幅度在 1.5–3.0 点之间跳过（可同日稍后重试）",
+    "sl=22 rr=1.2 risk=3% 一天最多一笔成功开仓"
+  ],
+  "year": {
+    "n": 222,
+    "pnl": 682.9,
+    "wr": 56.8,
+    "dd": 17.5,
+    "ret_pct": 136.6,
+    "equity1": 1182.9,
+    "per_day": 0.62,
+    "why": {
+      "time": 68,
+      "sl": 62,
+      "tp": 92
+    },
+    "buy_pnl": 393.9,
+    "sell_pnl": 289.0
+  },
+  "vs_baseline": {
+    "baseline_365": {
+      "n": 266,
+      "pnl": 411.5,
+      "wr": 53.4,
+      "dd": 25.2,
+      "ret_pct": 82.3,
+      "equity1": 911.5,
+      "per_day": 0.74,
+      "why": {
+        "time": 103,
+        "sl": 71,
+        "tp": 92
+      },
+      "buy_pnl": 261.6,
+      "sell_pnl": 149.9
+    },
+    "dna_365": {
+      "n": 222,
+      "pnl": 682.9,
+      "wr": 56.8,
+      "dd": 17.5,
+      "ret_pct": 136.6,
+      "equity1": 1182.9,
+      "per_day": 0.62,
+      "why": {
+        "time": 68,
+        "sl": 62,
+        "tp": 92
+      },
+      "buy_pnl": 393.9,
+      "sell_pnl": 289.0
+    },
+    "simple_365": {
+      "n": 231,
+      "pnl": 550.5,
+      "wr": 55.8,
+      "dd": 17.0,
+      "ret_pct": 110.1,
+      "equity1": 1050.5,
+      "per_day": 0.64,
+      "why": {
+        "time": 70,
+        "sl": 68,
+        "tp": 93
+      },
+      "buy_pnl": 315.2,
+      "sell_pnl": 235.3
+    },
+    "delta_pnl": 271.4,
+    "delta_dd": -7.7
+  },
+  "all_green": true,
+  "segs_green": "9/12",
+  "detail": "D:\\okxuai\\runs\\backtest_xau_orb_dna_1y.json"
+}

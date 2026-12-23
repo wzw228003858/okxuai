@@ -1,0 +1,150 @@
+{
+  "name": "board_edge_filter_retest",
+  "live": false,
+  "equity0": 500,
+  "lever": 2,
+  "question": "找出赢利点、踢出亏损点，找共性后重测",
+  "verdict": "found_filtered_edge",
+  "commons": {
+    "kick_losers": [
+      "榜内波动过小（dispersion<8%）：多数策略这里期望为负或很弱 → 踢掉",
+      "成交额过低的进榜币（均量<20m）：fade/crush 上胜率明显差 → 已用热度门，可再抬",
+      "极端一日大波动（abs_ret≥20%）在 crush_top3 上亏 → 可踢",
+      "fade 做空涨幅榜：周末明显亏（weekday赚）→ 踢周末",
+      "多空组合 ls_longgain_shortlose：BTC大涨日（>1%）拖后腿 → 踢 BTC 上涨日"
+    ],
+    "keep_winners": [
+      "crush（做空跌幅榜）：榜内分散度≥15%、昨日跌幅 10–20% 段更强",
+      "fade：仅工作日 + 成交额够大时纸面转正，但回撤仍偏高",
+      "多空组合：BTC 不涨 + 分散度≥8% 时最稳"
+    ]
+  },
+  "best_stable": {
+    "bj_hour": 1,
+    "kind": "ls_longgain_shortlose",
+    "rule": "做多昨日涨幅榜 Top5 + 做空昨日跌幅榜 Top5（过成交额门）",
+    "filters": {
+      "skip_btc_up": true,
+      "min_dispersion": 0.08,
+      "note": "BTC 24h涨幅>1% 当天不做；榜内最高-最低收益差<8% 不做"
+    },
+    "hold": "持有到下一次打榜开盘（约24h）",
+    "windows_500u_2x": {
+      "30d": {
+        "pnl": 126.5,
+        "win": 58.3,
+        "dd": 8.1,
+        "n": 24
+      },
+      "60d": {
+        "pnl": 292.7,
+        "win": 58.7,
+        "dd": 19.3,
+        "n": 46
+      },
+      "90d": {
+        "pnl": 413.6,
+        "win": 57.1,
+        "dd": 17.6,
+        "n": 70
+      },
+      "180d": {
+        "pnl": 579.4,
+        "win": 56.7,
+        "dd": 26.8,
+        "n": 127
+      }
+    },
+    "segments_30d": "6/6 全绿",
+    "trade_freq": "约0.7单日（过滤后）"
+  },
+  "runner_up_low_dd": {
+    "bj_hour": 1,
+    "kind": "fade_short_gain",
+    "top_n": 3,
+    "filters": {
+      "kick_small_move": "abs_ret>=5%",
+      "skip_btc_down": true
+    },
+    "180d": {
+      "pnl": 465.9,
+      "dd": 24.2,
+      "n": 94,
+      "segs": "5/6"
+    },
+    "note": "回撤更低但依赖 BTC 非下跌；样本更挑"
+  },
+  "also_improved_but_high_dd": {
+    "crush_short_lose_top3": "踢掉 abs≥20% + 要求 dispersion≥8% 后 180d仍绿，但 dd≈63%",
+    "fade_skip_weekend": "踢周末后转绿，dd 仍 50%+"
+  },
+  "recommendation": {
+    "use": "BJ 01:00 多空对冲榜（涨Top5多/跌Top5空）+ 跳过BTC大涨日 + 分散度≥8%",
+    "avoid": "无过滤的纯追涨/纯杀跌；dispersion很小时硬打榜",
+    "stable_vs_before": "过滤前打榜策略难稳；过滤后出现 6/6 分段全绿、180dd≈27% 的可候选"
+  },
+  "detail": [
+    "runs/diagnose_board_edge.json",
+    "runs/recommend_board_bj_hour.json"
+  ],
+  "leverage_answer": {
+    "can_increase": true,
+    "safe_default": 2,
+    "aggressive_ok": 3,
+    "avoid": "≥5x（180d回撤≥61%，单日最差约-46%本金）",
+    "table": [
+      {"lever": 2, "pnl_180": 579.4, "dd_180": 26.8, "worst_day": -92.8, "segs": "6/6"},
+      {"lever": 3, "pnl_180": 869.1, "dd_180": 38.9, "worst_day": -139.3, "segs": "6/6"},
+      {"lever": 5, "pnl_180": 1448.5, "dd_180": 61.0, "worst_day": -232.1, "segs": "6/6"},
+      {"lever": 8, "pnl_180": 2317.7, "dd_180": 89.6, "worst_day": -371.4, "segs": "6/6"},
+      {"lever": 10, "pnl_180": 2897.1, "dd_180": 106.2, "worst_day": -464.2, "segs": "6/6"}
+    ]
+  },
+  "leverage_retest": {
+    "detail": "D:\\okxuai\\runs\\retest_board_edge_lever.json",
+    "table": [
+      {
+        "lever": 2,
+        "pnl_180": 579.41,
+        "dd_180": 26.77,
+        "segs": "6/6",
+        "worst_day": -92.85,
+        "floor20": false
+      },
+      {
+        "lever": 3,
+        "pnl_180": 869.12,
+        "dd_180": 38.89,
+        "segs": "6/6",
+        "worst_day": -139.27,
+        "floor20": false
+      },
+      {
+        "lever": 5,
+        "pnl_180": 1448.53,
+        "dd_180": 60.98,
+        "segs": "6/6",
+        "worst_day": -232.12,
+        "floor20": false
+      },
+      {
+        "lever": 8,
+        "pnl_180": 2317.65,
+        "dd_180": 89.61,
+        "segs": "6/6",
+        "worst_day": -371.39,
+        "floor20": false
+      },
+      {
+        "lever": 10,
+        "pnl_180": 2897.06,
+        "dd_180": 106.24,
+        "segs": "6/6",
+        "worst_day": -464.23,
+        "floor20": false
+      }
+    ],
+    "suggest_lever": 2,
+    "suggest_reason": "180d pnl=579.41 dd=26.77 segs=6/6 worst_day=-92.85U"
+  }
+}

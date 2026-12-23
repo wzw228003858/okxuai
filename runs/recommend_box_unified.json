@@ -1,0 +1,50 @@
+{
+  "params": {
+    "strategy": "box_unified",
+    "mode": "range_dense_trend_sma",
+    "detector": "v2",
+    "sma_n": 48,
+    "min_slope": 0.005,
+    "take_profit": 10.0,
+    "edge_frac": 0.35,
+    "max_dense_lots": 3,
+    "min_box_width": 20.0,
+    "min_trend_box_width": 18.0,
+    "trend_entry_frac": 0.3,
+    "trend_tp_frac": 0.55,
+    "max_trend_lots": 1,
+    "lever": 20,
+    "margin": 300,
+    "v2_level_tol": 8.0,
+    "v2_min_tests": 3,
+    "v2_max_er": 0.4,
+    "v2_min_edge_buf": 0.18
+  },
+  "backtest_1y": {
+    "min_slope": 0.005,
+    "sma_n": 48,
+    "trend_entry_frac": 0.3,
+    "trend_tp_frac": 0.55,
+    "ret_pct": 225.61,
+    "max_dd_pct": 8.86,
+    "score": 25.47,
+    "trades": 316,
+    "win_rate": 0.73,
+    "dense_trades": 281,
+    "trend_trades": 35,
+    "n_range_boxes": 49,
+    "n_trend_boxes": 53,
+    "equity1": 976.82
+  },
+  "dense_only_1y": {
+    "ret_pct": 357.16,
+    "max_dd_pct": 11.83,
+    "score": 30.19,
+    "trades": 601,
+    "win_rate": 0.72,
+    "dense_trades": 601,
+    "trend_trades": 0,
+    "equity1": 1371.47
+  },
+  "note": "Trend start = SMA slope judgment (min_slope); range boxes dense. Breakout is NOT trend start."
+}

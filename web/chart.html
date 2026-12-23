@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OKXUAI · 打板 D</title>
+  <style>
+    :root {
+      --bg: #0e1218;
+      --panel: #171e2a;
+      --text: #e8eef7;
+      --muted: #8a97ab;
+      --line: #2a3548;
+      --sell: #ef5350;
+      --ok: #26a69a;
+      --gold: #e6c35c;
+      --book-a: #5b8def;
+      --book-c: #c9a227;
+      --book-d: #3dcfb0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line);
+    }
+    header h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 650; }
+    header h1 span { color: var(--gold); }
+    header h1 span.book-a { color: var(--book-a); }
+    header h1 span.book-c { color: var(--book-c); }
+    header h1 span.book-d { color: var(--book-d); }
+    .book-tabs {
+      display: inline-flex; gap: 4px; align-items: center;
+      margin-right: 4px;
+    }
+    .book-tab {
+      font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: #121a24; color: var(--muted);
+      cursor: pointer; user-select: none;
+    }
+    .book-tab:hover { color: var(--text); }
+    .book-tab.on-a {
+      color: #dce8ff; border-color: var(--book-a);
+      background: rgba(91,141,239,.18);
+    }
+    .book-tab.on-c {
+      color: #fff4c8; border-color: var(--book-c);
+      background: rgba(201,162,39,.18);
+    }
+    .book-tab.on-d {
+      color: #c8fff4; border-color: var(--book-d);
+      background: rgba(61,207,176,.18);
+    }
+    .book-tab .n { font-weight: 500; opacity: 0.75; margin-left: 4px; }
+    .star-chip {
+      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      border: 1px solid var(--line); color: var(--muted); background: #121a24;
+      max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .star-chip.book-a { color: #b8cff8; border-color: rgba(91,141,239,.5); }
+    .star-chip.book-c { color: #e8d48a; border-color: rgba(201,162,39,.5); }
+    .star-chip.book-d { color: #a8f0e0; border-color: rgba(61,207,176,.5); }
+    header select {
+      background: #121a24; color: var(--text); border: 1px solid var(--line);
+      border-radius: 8px; padding: 5px 8px; font-size: 12px; min-width: 9.5em;
+    }
+    #cfgLine { flex: 1 1 220px; min-width: 140px; font-size: 12px; }
+    #badge {
+      margin-left: auto; font-size: 13px; font-weight: 700;
+      padding: 6px 12px; border-radius: 8px;
+      background: #121a24; border: 1px solid var(--line); color: var(--muted);
+    }
+    #badge.hot { color: var(--sell); border-color: var(--sell); background: rgba(239,83,80,.12); }
+    #badge.hold { color: var(--ok); border-color: var(--ok); background: rgba(38,166,154,.12); }
+    #layout { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+    aside {
+      border-right: 1px solid var(--line); background: var(--panel);
+      overflow: auto; padding: 12px;
+    }
+    #main-right {
+      display: flex; flex-direction: column; min-height: 0; min-width: 0;
+    }
+    .card {
+      background: #121a24; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+    .kv { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin: 4px 0; }
+    .kv b { font-weight: 650; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid #222c3c; }
+    th { color: var(--muted); font-weight: 600; }
+    tr.pick { background: rgba(239,83,80,.08); }
+    tr.pick-long { background: rgba(38,166,154,.08); }
+    tr.fail-soft { opacity: 0.92; }
+    .board-sub { margin: 10px 0 4px; font-size: 11px; color: var(--muted); }
+    .board-sub b { color: var(--text); font-weight: 650; }
+    .gate-row {
+      display: inline-flex; flex-wrap: nowrap !important; gap: 3px; align-items: center;
+      white-space: nowrap; width: max-content; max-width: none;
+    }
+    td.gates-cell { white-space: nowrap; vertical-align: middle; }
+    .gchip {
+      font-size: 10px; line-height: 1.2; padding: 1px 4px; border-radius: 4px;
+      border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+    }
+    .gchip.on { color: var(--ok); border-color: rgba(38,166,154,.45); background: rgba(38,166,154,.1); }
+    .gchip.off { color: var(--sell); border-color: rgba(239,83,80,.45); background: rgba(239,83,80,.1); }
+    .gchip.na { opacity: 0.55; }
+    .board-gates { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+    .board-gates .gchip { font-size: 11px; padding: 2px 6px; }
+    .deny-list {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;
+    }
+    .deny-chip {
+      font-size: 11px; line-height: 1.25; padding: 2px 6px; border-radius: 4px;
+      border: 1px solid rgba(239,83,80,.45); color: var(--sell);
+      background: rgba(239,83,80,.1); white-space: nowrap;
+    }
+    .deny-chip.off {
+      border-color: var(--line); color: var(--muted); background: transparent;
+    }
+    .majors-list { display: flex; flex-direction: column; gap: 6px; }
+    .major-row {
+      display: grid; grid-template-columns: 3.2em 1fr auto; gap: 8px;
+      align-items: baseline; font-size: 13px; font-variant-numeric: tabular-nums;
+    }
+    .major-row .sym { font-weight: 700; color: var(--text); }
+    .major-row .px { color: var(--muted); text-align: right; }
+    .major-row .ret { font-weight: 700; min-width: 4.8em; text-align: right; }
+    .major-row .ret.up { color: var(--ok); }
+    .major-row .ret.dn { color: var(--sell); }
+    .majors-note { font-size: 10px; color: var(--muted); margin-top: 6px; }
+    tr.deny-row { opacity: 0.75; }
+    tr.deny-row td:first-child { text-decoration: line-through; color: var(--muted); }
+    #boards-wrap {
+      flex: 0 0 auto; overflow: auto; padding: 12px 12px 0;
+      display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px;
+      align-content: start;
+    }
+    #boards-wrap.freeze-only {
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+    }
+    .board-col {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; min-height: 0;
+    }
+    .board-col h2 {
+      margin: 0 0 6px; font-size: 13px; font-weight: 650; color: var(--text);
+    }
+    .board-col .meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; min-height: 1.2em; }
+    #legs-panel {
+      flex: 0 1 auto; max-height: 42%; min-height: 140px; overflow: auto;
+      border-top: 1px solid var(--line); background: var(--panel);
+      padding: 10px 12px 12px;
+    }
+    #legs-panel h2 {
+      margin: 0 0 6px; font-size: 13px; font-weight: 650; color: var(--text);
+    }
+    #legsMeta { min-height: 1.2em; }
+    #legs-panel table.legs-table {
+      table-layout: fixed;
+      width: 100%;
+    }
+    #legs-panel table.legs-table th,
+    #legs-panel table.legs-table td {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    #legs-panel table.legs-table th:nth-child(1),
+    #legs-panel table.legs-table td:nth-child(1) { width: 3.2em; text-align: center; }
+    #legs-panel table.legs-table th:nth-child(2),
+    #legs-panel table.legs-table td:nth-child(2) { width: 5.5em; }
+    #legs-panel table.legs-table th:nth-child(3),
+    #legs-panel table.legs-table td:nth-child(3),
+    #legs-panel table.legs-table th:nth-child(4),
+    #legs-panel table.legs-table td:nth-child(4),
+    #legs-panel table.legs-table th:nth-child(5),
+    #legs-panel table.legs-table td:nth-child(5),
+    #legs-panel table.legs-table th:nth-child(6),
+    #legs-panel table.legs-table td:nth-child(6) { width: 9.5em; }
+    #legs-panel table.legs-table th:nth-child(7),
+    #legs-panel table.legs-table td:nth-child(7) { width: 4.5em; }
+    #legs-panel table.legs-table th:nth-child(8),
+    #legs-panel table.legs-table td:nth-child(8) { width: 6.5em; }
+    #legs-panel table.legs-table th:nth-child(9),
+    #legs-panel table.legs-table td:nth-child(9) { width: 10.5em; }
+    footer {
+      padding: 6px 14px; font-size: 11px; color: var(--muted);
+      border-top: 1px solid var(--line); background: var(--panel);
+    }
+    .muted { color: var(--muted); }
+    .sell { color: var(--sell); }
+    .ok { color: var(--ok); }
+    @media (max-width: 1400px) {
+      #boards-wrap { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+      #boards-wrap.freeze-only { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      #boards-wrap { grid-template-columns: 1fr; }
+      #boards-wrap.freeze-only { grid-template-columns: 1fr; }
+      #legs-panel { max-height: 36%; }
+    }
+    @media (max-width: 900px) {
+      #layout { grid-template-columns: 1fr; }
+      aside { max-height: 28vh; }
+      #legs-panel { max-height: 32vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OKXUAI · <span id="titleBook">—</span></h1>
+    <div class="book-tabs" id="bookTabs" title="本书独立图表" style="display:none">
+      <button type="button" class="book-tab" data-book="A" id="tabA">A<span class="n" id="tabAn"></span></button>
+      <button type="button" class="book-tab" data-book="D" id="tabD">D<span class="n" id="tabDn"></span></button>
+    </div>
+    <label class="muted" for="accountSelect" style="font-size:12px">账号</label>
+    <select id="accountSelect" title="A* = accounts/*.env；切换看对应持仓"></select>
+    <div class="star-chip" id="starChip" title="当前策略明星">—</div>
+    <div class="muted" id="cfgLine">选账号加载 A 策略包…</div>
+    <div class="muted" id="srvLine" title="换端口只换地址；同目录两份工具榜单/持仓仍相同">端口 —</div>
+    <div id="badge">加载中…</div>
+  </header>
+  <div id="layout">
+    <aside>
+      <div class="card">
+        <h2>实盘状态</h2>
+        <div class="kv"><span>动作</span><b id="lvAction">—</b></div>
+        <div class="kv"><span>会话</span><b id="lvSession">—</b></div>
+        <div class="kv"><span>权益</span><b id="lvEq">—</b></div>
+        <div class="kv"><span>持仓腿</span><b id="lvLegs">—</b></div>
+        <div class="kv"><span>多/空</span><b id="lvSides">—</b></div>
+        <div class="kv"><span>定势</span><b id="lvRegime">—</b></div>
+        <div class="kv"><span id="lvNextLabel">补位</span><b id="lvNext">—</b></div>
+        <div class="kv"><span>CONFIRM</span><b id="lvConfirm">—</b></div>
+        <div class="kv"><span>程序</span><b id="lvBook">—</b></div>
+        <div class="kv"><span>明星</span><b id="lvStar">—</b></div>
+      </div>
+      <div class="card">
+        <h2>主流合约</h2>
+        <div class="majors-list" id="majorsBox">
+          <div class="major-row"><span class="sym">BTC</span><span class="px" id="mjBtcPx">—</span><span class="ret" id="mjBtcRet">—</span></div>
+          <div class="major-row"><span class="sym">ETH</span><span class="px" id="mjEthPx">—</span><span class="ret" id="mjEthRet">—</span></div>
+          <div class="major-row"><span class="sym">SOL</span><span class="px" id="mjSolPx">—</span><span class="ret" id="mjSolRet">—</span></div>
+        </div>
+        <div class="majors-note">USDT永续 · BJ日开涨跌</div>
+      </div>
+      <div class="card">
+        <h2>规则</h2>
+        <div class="kv"><span>杠杆</span><b id="rLever">5</b></div>
+        <div class="kv"><span>硬止损</span><b id="rSl">10%</b></div>
+        <div class="kv"><span id="rTpLabel">追踪</span><b id="rTp">臂3%·距0.5%</b></div>
+        <div class="kv" id="rPeakRow" style="display:none"><span>峰停</span><b id="rPeak">—</b></div>
+        <div class="kv"><span>TopN</span><b id="rTop">5</b></div>
+        <div class="kv"><span>并发</span><b id="rSlots">6</b></div>
+        <div class="kv"><span>仓位</span><b id="rMgn">权益÷6仓</b></div>
+        <div class="kv"><span>离散度</span><b id="rDisp">≥8%</b></div>
+        <div class="kv"><span>|r|</span><b id="rAbs">≥2%</b></div>
+        <div class="kv"><span>定势</span><b id="rFlow">打板BJ0,1</b></div>
+        <div class="kv"><span>榜单</span><b id="rBoard">1H冻·6h</b></div>
+        <div class="kv" id="rHeadRow" style="display:none"><span>跳头</span><b id="rHead">1</b></div>
+        <div class="kv" id="rDenyRow"><span>禁开</span><b id="rDeny">关</b></div>
+      </div>
+      <div class="card" id="denyCard">
+        <h2>禁开名单</h2>
+        <div class="muted" id="denyMeta" style="margin-bottom:4px">—</div>
+        <div class="deny-list" id="denyList"></div>
+      </div>
+      <div class="card">
+        <h2>盘面门控</h2>
+        <div class="muted" id="boardMeta" style="margin-bottom:4px">—</div>
+        <div class="board-gates" id="boardGates"></div>
+      </div>
+    </aside>
+    <div id="main-right">
+      <div id="boards-wrap">
+        <div class="board-col" id="freezeLosersCol">
+          <h2 id="freezeLosersTitle">冻跌榜 · 空</h2>
+          <div class="meta" id="freezeLosersMeta">整点冻跌（开空依据）</div>
+          <table id="freezeLosersTable">
+            <thead><tr><th>币</th><th>冻价</th><th>现价</th><th>冻幅</th><th>条件</th><th></th></tr></thead>
+            <tbody id="boardFreezeLosersBody"></tbody>
+          </table>
+        </div>
+        <div class="board-col" id="freezeGainersCol">
+          <h2 id="freezeGainersTitle">冻涨榜 · 多</h2>
+          <div class="meta" id="freezeGainersMeta">整点冻涨（开多依据）</div>
+          <table id="freezeGainersTable">
+            <thead><tr><th>币</th><th>冻价</th><th>现价</th><th>冻幅</th><th>条件</th><th></th></tr></thead>
+            <tbody id="boardFreezeGainersBody"></tbody>
+          </table>
+        </div>
+        <div class="board-col" id="longBoardCol">
+          <h2 id="longBoardTitle">涨幅榜 · 多</h2>
+          <div class="meta" id="longBoardMeta">—</div>
+          <table id="longBoardTable">
+            <thead><tr><th>币</th><th>价</th><th>24h</th><th>条件</th><th></th></tr></thead>
+            <tbody id="boardLongBody"></tbody>
+          </table>
+        </div>
+        <div class="board-col" id="liveBoardCol">
+          <h2>跌幅榜 · 空</h2>
+          <div class="meta" id="liveBoardMeta">实时 last/open24h</div>
+          <table>
+            <thead><tr><th>币</th><th>价</th><th>24h</th><th>条件</th><th></th></tr></thead>
+            <tbody id="boardBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="legs-panel">
+        <h2>持仓</h2>
+        <div class="muted" id="legsMeta" style="margin-bottom:6px">—</div>
+        <table class="legs-table">
+          <colgroup>
+            <col style="width:3.2em" />
+            <col style="width:5.5em" />
+            <col style="width:9.5em" />
+            <col style="width:9.5em" />
+            <col style="width:9.5em" />
+            <col style="width:9.5em" />
+            <col style="width:4.5em" />
+            <col style="width:6.5em" />
+            <col style="width:10.5em" />
+          </colgroup>
+          <thead><tr><th>向</th><th>币</th><th>入场</th><th>现价</th><th>SL</th><th>TP</th><th>张</th><th>保证金</th><th>盈亏</th></tr></thead>
+          <tbody id="legsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer id="foot">OKXUAI · 自动刷新</footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let meta = {};
+    let allAccounts = [];
+    let currentAccount = localStorage.getItem("okxuai_chart_account") || "";
+    let bookFilter = "";
+    let metaLoaded = false;
+    let metaReloading = false;
+
+    function chartOnlyBook() {
+      const cb = String((meta && meta.chart_book) || "").toUpperCase();
+      if (cb === "A" || cb === "D") return cb;
+      const books = (meta && meta.books) || [];
+      if (books.length === 1) return String(books[0].id || "").toUpperCase();
+      return "";
+    }
+
+    function accountQs() {
+      const id = currentAccount || ($("accountSelect") && $("accountSelect").value) || "";
+      return id ? `?account=${encodeURIComponent(id)}` : "";
+    }
+
+    function bookClass(book) {
+      const b = String(book || "").toUpperCase();
+      if (b === "A") return "book-a";
+      if (b === "D") return "book-d";
+      if (b === "C") return "book-c";
+      return "";
+    }
+
+    function syncBookTabs() {
+      const only = chartOnlyBook();
+      const tabs = $("bookTabs");
+      if (tabs) tabs.style.display = "none"; // isolated charts: no book switcher
+      const nA = allAccounts.filter((a) => a.book === "A").length;
+      const nD = allAccounts.filter((a) => a.book === "D").length;
+      if ($("tabAn")) $("tabAn").textContent = nA ? `(${nA})` : "";
+      if ($("tabDn")) $("tabDn").textContent = nD ? `(${nD})` : "";
+      const elA = $("tabA");
+      const elD = $("tabD");
+      if (elA) {
+        elA.classList.remove("on-a", "on-c", "on-d");
+        if (only === "A" || bookFilter === "A") elA.classList.add("on-a");
+      }
+      if (elD) {
+        elD.classList.remove("on-a", "on-c", "on-d");
+        if (only === "D" || bookFilter === "D") elD.classList.add("on-d");
+      }
+    }
+
+    function applyBookChrome(book, star, label) {
+      const only = chartOnlyBook();
+      const b = String(only || book || "").toUpperCase();
+      const cls = bookClass(b) || (b === "D" ? "book-d" : "book-a");
+      const titleMap = { A: "策略 A", D: "打板 D", C: "补充 C" };
+      const title = $("titleBook");
+      if (title) {
+        title.className = cls;
+        title.textContent = titleMap[b] || (label || b || "—");
+      }
+      const chip = $("starChip");
+      const defaultLab = label || (b === "D" ? "D·打板基线" : "A·主策略");
+      if (chip) {
+        chip.className = "star-chip " + cls;
+        chip.textContent = star ? `${defaultLab} · ${star}` : defaultLab;
+        chip.title = star || defaultLab;
+      }
+      if ($("lvBook")) $("lvBook").textContent = defaultLab;
+      if ($("lvStar")) $("lvStar").textContent = star || "—";
+      const app = (meta && meta.app) || "OKXUAI";
+      document.title = star ? `${app} · ${star}` : app;
+      const foot = $("foot");
+      if (foot) {
+        foot.textContent =
+          b === "D"
+            ? "OKXUAI 打板基线 D · 独立 · 自动刷新"
+            : b === "A"
+            ? "OKXUAI 策略 A · 独立 · 自动刷新"
+            : "OKXUAI · 自动刷新";
+      }
+    }
+
+    function fillAccounts(list, preferred) {
+      const sel = $("accountSelect");
+      if (!sel) return;
+      const only = chartOnlyBook();
+      allAccounts = list && list.length ? list.slice() : [];
+      if (only) {
+        allAccounts = allAccounts.filter((a) => a.book === only);
+      }
+      syncBookTabs();
+      const rows = allAccounts;
+      sel.innerHTML = "";
+      const groups = {};
+      rows.forEach((a) => {
+        const book = String(a.book || "other").toUpperCase();
+        if (!groups[book]) {
+          const og = document.createElement("optgroup");
+          og.label =
+            book === "D"
+              ? "D · 打板基线"
+              : book === "A"
+              ? "A · 主策略"
+              : book;
+          groups[book] = og;
+          sel.appendChild(og);
+        }
+        const opt = document.createElement("option");
+        opt.value = a.id;
+        const star = a.star ? ` · ${a.star}` : "";
+        opt.textContent = a.key_hint
+          ? `${a.label}${star} ${a.key_hint}`
+          : `${a.label}${star}`;
+        groups[book].appendChild(opt);
+      });
+      const prefer =
+        preferred ||
+        currentAccount ||
+        (rows[0] && rows[0].id) ||
+        "";
+      if (prefer && rows.some((a) => a.id === prefer)) {
+        sel.value = prefer;
+        currentAccount = prefer;
+      } else if (rows[0]) {
+        sel.value = rows[0].id;
+        currentAccount = rows[0].id;
+      }
+      localStorage.setItem("okxuai_chart_account", currentAccount || "");
+      if (only) localStorage.setItem("okxuai_chart_book", only);
+      const cur = allAccounts.find((x) => x.id === currentAccount) || {};
+      applyBookChrome(cur.book || only || "A", cur.star, cur.book_label);
+      sel.onchange = async () => {
+        currentAccount = sel.value;
+        localStorage.setItem("okxuai_chart_account", currentAccount);
+        const a = allAccounts.find((x) => x.id === currentAccount) || {};
+        bookFilter = chartOnlyBook() || a.book || "";
+        if (bookFilter) localStorage.setItem("okxuai_chart_book", bookFilter);
+        syncBookTabs();
+        await reloadMetaForAccount();
+        refreshLive();
+        refreshBoard(true);
+      };
+    }
+
+    async function reloadMetaForAccount() {
+      if (metaReloading) return;
+      metaReloading = true;
+      try {
+        const m = await jget("/api/meta" + accountQs());
+        meta = m;
+        metaLoaded = true;
+        applyMetaRules(m);
+        if (m.accounts) {
+          const keep = currentAccount;
+          fillAccounts(m.accounts, keep || m.default_account);
+        }
+        applyBookChrome(m.book, m.star, m.book_label);
+      } catch (e) {
+        console.warn("meta reload", e);
+      } finally {
+        metaReloading = false;
+      }
+    }
+
+    function applyChartLayout(m) {
+      const freezeOnly = !!(
+        (m && m.chart_freeze_only) ||
+        (m && m.bj01_rev_entry) ||
+        chartOnlyBook() === "D"
+      );
+      const wrap = $("boards-wrap");
+      if (wrap) wrap.classList.toggle("freeze-only", freezeOnly);
+      if ($("liveBoardCol")) $("liveBoardCol").style.display = freezeOnly ? "none" : "";
+      // 打板只用冻榜；实时涨幅榜也关
+      if (freezeOnly && $("longBoardCol")) $("longBoardCol").style.display = "none";
+      const denyOn = !!(m && m.deny_skip_enabled);
+      if ($("denyCard")) $("denyCard").style.display = denyOn ? "" : "none";
+      if ($("rDenyRow")) $("rDenyRow").style.display = denyOn ? "" : "none";
+      const ps = Number((m && m.peak_stall_min) || 0);
+      if ($("rPeakRow")) $("rPeakRow").style.display = ps > 0 ? "" : "none";
+      const head = Number((m && m.skip_board_head) || 0);
+      if ($("rHeadRow")) $("rHeadRow").style.display = head > 0 ? "" : "none";
+    }
+
+    function applyMetaRules(m) {
+      if (!m) return;
+      applyChartLayout(m);
+      $("cfgLine").textContent = m.subtitle || "—";
+      const apiPort = m.port != null ? String(m.port) : location.port;
+      $("srvLine").textContent = `本页 :${location.port} · 服务 :${apiPort}`;
+      $("rLever").textContent = m.lever ?? "5";
+      $("rSl").textContent = ((m.sl || 0.1) * 100).toFixed(0) + "%";
+      if ($("rTp")) {
+        const arm = Number(m.trail_arm || 0);
+        if ($("rTpLabel")) {
+          $("rTpLabel").textContent = arm > 0 ? "追踪" : "出场";
+        }
+        if (m.tp_label) {
+          $("rTp").textContent = m.tp_label;
+        } else if (arm > 0) {
+          const a = (arm * 100).toFixed(0);
+          const gap = ((m.trail_gap || 0.005) * 100).toFixed(1).replace(/\.0$/, "");
+          $("rTp").textContent = `臂${a}%·距${gap}%`;
+        } else {
+          $("rTp").textContent = "trail关";
+        }
+      }
+      if ($("rPeak")) {
+        const ps = Number(m.peak_stall_min || 0);
+        const cap = Number(m.peak_stall_cap || 0);
+        if (ps > 0) {
+          const capPct = (cap * 100).toFixed(0);
+          $("rPeak").textContent = `${ps.toFixed(0)}m·峰值<${capPct}%仍红`;
+        } else {
+          $("rPeak").textContent = "—";
+        }
+      }
+      $("rTop").textContent = m.top_n ?? 5;
+      $("rSlots").textContent = m.max_slots ?? 8;
+      if ($("lvNextLabel")) {
+        $("lvNextLabel").textContent = m.entry_label || (m.no_entry_window ? "补位" : "下一开窗");
+      }
+      $("rMgn").textContent = m.sizing || (
+        (+m.max_margin_usdt > 0) ? String(m.max_margin_usdt) : `权益÷${m.max_slots || 8}仓`
+      );
+      $("rDisp").textContent = "≥" + ((m.min_disp || 0.08) * 100).toFixed(0) + "%";
+      if ($("rAbs")) {
+        if (m.abs_label) {
+          $("rAbs").textContent = String(m.abs_label).replace(/^\|r\|/, "");
+        } else {
+          const lo = ((m.min_abs_ret || 0.05) * 100).toFixed(0);
+          const hi = Number(m.max_abs_ret || 0);
+          $("rAbs").textContent = hi > 0 ? `${lo}%~${(hi * 100).toFixed(0)}%` : `≥${lo}%`;
+        }
+      }
+      if ($("rFlow")) {
+        if (m.flow_label || m.dir_label) {
+          $("rFlow").textContent = m.flow_label || m.dir_label;
+        } else {
+          const mode = String(m.day_flow_mode || "off").toLowerCase();
+          if (mode === "hedge_day_open" || mode === "hedge_day_open_prior") {
+            const thr = ((m.day_flow_btc_thr || 0.01) * 100).toFixed(1).replace(/\.0$/, "");
+            $("rFlow").textContent = `日开对冲±${thr}%`;
+          } else if (mode === "flip_long_up" || mode === "flip") {
+            const thr = ((m.day_flow_btc_thr || 0.005) * 100).toFixed(1).replace(/\.0$/, "");
+            $("rFlow").textContent = `翻多>${thr}%`;
+          } else if (mode && mode !== "off" && mode !== "0" && mode !== "false" && mode !== "none") {
+            $("rFlow").textContent = mode;
+          } else if (m.trend_dir_enabled) {
+            $("rFlow").textContent = "趋势多空";
+          } else {
+            $("rFlow").textContent = "跌幅空";
+          }
+        }
+      }
+      if ($("rBoard")) {
+        if (m.board_label) {
+          $("rBoard").textContent = m.board_label;
+        } else {
+          const bits = [];
+          const rh = m.board_rank_h || 24;
+          if (m.board_rank_open24_1h || m.board_rank_1h) bits.push(rh !== 24 ? `1H冻·${rh}h` : "1H开盘冻");
+          else if (m.board_freeze_hour) bits.push("ticker冻");
+          if (m.board_displace_filter) bits.push("假上榜拦");
+          $("rBoard").textContent = bits.length ? bits.join("·") : "实时ticker";
+        }
+      }
+      if ($("rHead")) {
+        const head = Number(m.skip_board_head || 0);
+        $("rHead").textContent = head > 0 ? String(head) : "—";
+      }
+      renderDenyList(m);
+      $("lvConfirm").textContent = m.confirm_live || "no";
+      if (m.runs_dir) {
+        $("foot").title = `数据目录 ${m.data_root || ""} · runs ${m.runs_dir}`;
+      }
+    }
+
+    function bindBookTabs() {
+      const tabs = $("bookTabs");
+      if (!tabs || tabs._bound) return;
+      tabs._bound = true;
+      tabs.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".book-tab");
+        if (!btn) return;
+        const b = btn.getAttribute("data-book") || "all";
+        bookFilter = b;
+        localStorage.setItem("okxuai_chart_book", bookFilter);
+        syncBookTabs();
+        const pool = bookFilter === "all"
+          ? allAccounts
+          : allAccounts.filter((a) => a.book === bookFilter);
+        const prefer = pool.find((a) => a.id === currentAccount) || pool[0];
+        fillAccounts(allAccounts, prefer ? prefer.id : currentAccount);
+        if (prefer && prefer.id !== currentAccount) {
+          currentAccount = prefer.id;
+          localStorage.setItem("okxuai_chart_account", currentAccount);
+        }
+        reloadMetaForAccount().then(() => {
+          refreshLive();
+          refreshBoard(true);
+        });
+      });
+    }
+
+    function fmtPct(x) {
+      if (x == null || Number.isNaN(x)) return "—";
+      const p = (x * 100).toFixed(2);
+      return (x >= 0 ? "+" : "") + p + "%";
+    }
+    function fmtN(x, d=2) {
+      if (x == null || Number.isNaN(+x)) return "—";
+      return (+x).toLocaleString(undefined, { maximumFractionDigits: d });
+    }
+    function fmtPx(x) {
+      if (x == null || x === "" || !Number.isFinite(+x) || +x <= 0) return "—";
+      const v = +x;
+      const a = Math.abs(v);
+      let d = 4;
+      if (a >= 1000) d = 2;
+      else if (a >= 100) d = 3;
+      else if (a >= 1) d = 4;
+      else if (a >= 0.01) d = 5;
+      else if (a >= 0.0001) d = 6;
+      else d = 8;
+      // fixed decimals, no locale commas — keeps column text width steadier on refresh
+      return v.toFixed(d);
+    }
+
+    async function jget(url) {
+      const r = await fetch(url, { cache: "no-store" });
+      return r.json();
+    }
+
+    function gateChip(label, ok, title) {
+      const cls = ok === true ? "on" : ok === false ? "off" : "na";
+      const mark = ok === true ? "✓" : ok === false ? "✗" : "·";
+      return `<span class="gchip ${cls}" title="${title || ""}">${mark}${label}</span>`;
+    }
+
+    function denySetFrom(src) {
+      const insts = src?.deny_instruments || meta.deny_instruments || [];
+      const bases = src?.deny_bases || meta.deny_bases || [];
+      const set = new Set(insts);
+      for (const b of bases) {
+        if (b) set.add(`${String(b).toUpperCase()}-USDT-SWAP`);
+      }
+      return set;
+    }
+
+    function renderDenyList(src) {
+      const el = $("denyList");
+      const metaEl = $("denyMeta");
+      if (!el) return;
+      const on = !!(src?.deny_skip_enabled ?? meta.deny_skip_enabled);
+      const bases = src?.deny_bases || meta.deny_bases || [];
+      const n = src?.deny_n ?? meta.deny_n ?? bases.length;
+      const file = src?.deny_file || meta.deny_file || "";
+      if ($("rDeny")) {
+        $("rDeny").textContent = on ? `开 · ${n}` : "关";
+        $("rDeny").className = on ? "sell" : "";
+      }
+      if (metaEl) {
+        metaEl.textContent = on
+          ? `${n} 个禁开${file ? ` · ${file}` : ""}`
+          : "deny 关闭";
+      }
+      if (!on || !bases.length) {
+        el.innerHTML = `<span class="deny-chip off">${on ? "名单空" : "未启用"}</span>`;
+        return;
+      }
+      el.innerHTML = bases
+        .map((b) => `<span class="deny-chip" title="${b}-USDT-SWAP 禁开">${b}</span>`)
+        .join("");
+    }
+
+    function setMajorRet(el, ret) {
+      if (!el) return;
+      el.textContent = fmtPct(ret);
+      el.classList.remove("up", "dn");
+      if (ret == null || Number.isNaN(+ret)) return;
+      el.classList.add(+ret >= 0 ? "up" : "dn");
+    }
+
+    function renderMajors(b) {
+      const m = (b && b.majors) || {};
+      const btc = m.BTC || {};
+      const eth = m.ETH || {};
+      const sol = m.SOL || {};
+      if ($("mjBtcPx")) $("mjBtcPx").textContent = fmtPx(btc.px);
+      if ($("mjEthPx")) $("mjEthPx").textContent = fmtPx(eth.px);
+      if ($("mjSolPx")) $("mjSolPx").textContent = fmtPx(sol.px);
+      setMajorRet($("mjBtcRet"), btc.ret != null ? btc.ret : b && b.btc_ret);
+      setMajorRet($("mjEthRet"), eth.ret != null ? eth.ret : b && b.eth_ret);
+      setMajorRet($("mjSolRet"), sol.ret != null ? sol.ret : b && b.sol_ret);
+    }
+
+    function renderBoardGates(bg) {
+      const el = $("boardGates");
+      if (!el) return;
+      if (!bg) {
+        el.innerHTML = "";
+        return;
+      }
+      const parts = [];
+      const elig = bg.elig || {};
+      parts.push(gateChip("币数", !!elig.ok, `elig=${elig.value} 需${elig.need || "≥8"}`));
+      const disp = bg.dispersion || {};
+      parts.push(
+        gateChip(
+          "离散",
+          !!disp.ok,
+          `disp=${fmtPct(disp.value)} 需${disp.need || ""}`
+        )
+      );
+      const btc = bg.btc || {};
+      if (btc.enabled) {
+        parts.push(gateChip("BTC", !!btc.ok, `btc=${fmtPct(btc.value)} ${btc.need || ""}`));
+      }
+      parts.push(
+        gateChip("盘面", !!bg.ok, bg.ok ? "盘面条件通过，可筛腿" : "盘面未过，整窗不开")
+      );
+      el.innerHTML = parts.join("");
+    }
+
+    function renderLegGates(r, boardOk, side) {
+      const g = r.gates;
+      if (!g || !g.checks) {
+        return `<span class="muted">—</span>`;
+      }
+      // Top 名次不展示（顺延仍参与 pass）；条件列只留门控芯片
+      const order = ["abs_ret", "vol", "displace", "deny", "list_age", "funding", "px"];
+      const labels = {
+        abs_ret: "|r|",
+        vol: "量",
+        displace: "假榜",
+        deny: "deny",
+        list_age: "新币",
+        funding: "费",
+        px: "价",
+      };
+      const chips = order
+        .map((k) => {
+          const c = g.checks[k];
+          if (!c) return "";
+          if (c.enabled === false) return "";
+          const tip = [
+            c.need || "",
+            c.value != null && typeof c.value === "number"
+              ? k === "abs_ret" || k === "funding"
+                ? `值=${fmtPct(c.value)}`
+                : k === "vol"
+                  ? `值=${(c.value / 1e6).toFixed(1)}M`
+                  : `值=${c.value}`
+              : c.note || (c.value != null ? String(c.value) : ""),
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          return gateChip(labels[k] || c.label || k, !!c.ok, tip);
+        })
+        .join("");
+      // 可开/可多只放最右「状态」列，条件列不重复贴 chip
+      return `<div class="gate-row">${chips}</div>`;
+    }
+
+    function fillBoardRows(body, rows, pickSet, boardOk, side, denySet, opts) {
+      if (!body) return;
+      const showLive = !!(opts && opts.showLivePx);
+      const cols = showLive ? 6 : 5;
+      body.innerHTML = "";
+      if (!rows || !rows.length) {
+        body.innerHTML = `<tr><td colspan="${cols}" class="muted">无候选</td></tr>`;
+        return;
+      }
+      const denied = denySet || denySetFrom(meta);
+      // 跌幅升序 / 涨幅降序。勿用 rank——未冻近榜另有一套 rank，按 rank 会交叉。
+      const sorted = [...rows].sort((a, b) => {
+        const ar = Number(a.ret), br = Number(b.ret);
+        if (Number.isFinite(ar) && Number.isFinite(br) && ar !== br) {
+          return side === "long" ? br - ar : ar - br;
+        }
+        return (a.rank || 0) - (b.rank || 0);
+      });
+      sorted.slice(0, 24).forEach((r) => {
+        const tr = document.createElement("tr");
+        const inDeny = denied.has(r.inst);
+        const gatesOk = !!(r.gates && r.gates.pass);
+        const pass = !!(r.pass || r.openable) && gatesOk && !inDeny && !!boardOk;
+        const isPick = pass && (pickSet.has(r.inst) || r.openable || r.pass);
+        if (inDeny) tr.classList.add("deny-row");
+        else if (isPick || pass) tr.classList.add(side === "long" ? "pick-long" : "pick");
+        else tr.classList.add("fail-soft");
+        tr.dataset.inst = r.inst;
+        const tag = inDeny
+          ? "禁"
+          : r.not_in_freeze
+          ? "未冻"
+          : r.tag_note === "跳头"
+          ? "跳头"
+          : pass
+          ? side === "long"
+            ? "可多"
+            : "可开"
+          : (r.tag_note === "对边开仓" ? "对边" : "");
+        const retCls = (r.ret || 0) >= 0 ? "ok" : "sell";
+        const tagCls = inDeny
+          ? "sell"
+          : r.not_in_freeze
+          ? "muted"
+          : r.tag_note === "跳头"
+          ? "muted"
+          : pass
+          ? side === "long"
+            ? "ok"
+            : "sell"
+          : "muted";
+        const freezePx = r.px;
+        const livePx = r.live_px ?? r.last ?? r.markPx;
+        let html =
+          `<td>${r.inst.split("-")[0]}</td>` +
+          `<td>${fmtPx(freezePx)}</td>`;
+        if (showLive) {
+          html += `<td>${fmtPx(livePx)}</td>`;
+        }
+        html +=
+          `<td class="${retCls}">${fmtPct(r.ret)}</td>` +
+          `<td class="gates-cell">${renderLegGates(r, boardOk && !inDeny, side)}</td>` +
+          `<td class="${tagCls}">${tag}</td>`;
+        tr.innerHTML = html;
+        body.appendChild(tr);
+      });
+    }
+
+    function renderBoard(b) {
+      renderMajors(b);
+      const showLong = !!(
+        b.show_long_board ??
+        b.trend_dir_enabled ??
+        meta.show_long_board ??
+        meta.trend_dir_enabled ??
+        ["flip_long_up", "flip", "hedge_day_open", "hedge_day_open_prior"].includes(
+          String(b.day_flow_mode || meta.day_flow_mode || "").toLowerCase()
+        )
+      );
+      const regime = b.regime || "";
+      const activeSide = String(b.active_side || "short").toLowerCase();
+      const fk = b.freeze_kind || "";
+      const freezeLabel =
+        fk === "1h"
+          ? "1H open冻"
+          : fk === "ticker"
+          ? "ticker冻"
+          : fk === "pending_1h"
+          ? "待1H"
+          : fk
+          ? fk
+          : "未冻";
+      $("boardMeta").textContent = b.loading
+        ? "榜单加载中…"
+        : b.ok
+        ? `ticker elig=${b.n_elig} disp=${fmtPct(b.dispersion)}` +
+          (b.freeze_n ? ` · 开仓冻=${freezeLabel} n=${b.freeze_n}` : ` · 开仓冻=${freezeLabel}`) +
+          (b.freeze_hour_key ? ` · ${b.freeze_hour_key}` : "") +
+          (regime ? ` · ${regime}` : "") +
+          ` · ${b.ts_bj || ""}${b.stale ? " · 缓存" : ""}`
+        : (b.error || "board fail");
+      if ($("liveBoardMeta")) {
+        $("liveBoardMeta").textContent = b.ok
+          ? `实时跌幅 · n=${b.n_elig || 0}`
+          : (b.error || "—");
+      }
+      const freezeKindTitle =
+        fk === "1h" ? "ticker·1H冻" : fk === "ticker" ? "ticker冻" : fk === "pending_1h" ? "预览·待1H" : "冻";
+      const freezeMetaBase = (() => {
+        if (fk === "pending_1h") {
+          return (
+            `整点 ticker 预览 · 等1H开盘冻榜写入` +
+            (b.freeze_n ? ` · n=${b.freeze_n}` : "") +
+            (b.freeze_hour_key ? ` · ${b.freeze_hour_key}` : "")
+          );
+        }
+        return b.freeze_n
+          ? `开仓依据 · n=${b.freeze_n}` +
+              (b.freeze_source ? ` · ${b.freeze_source}` : "") +
+              (b.freeze_hour_key ? ` · ${b.freeze_hour_key}` : "") +
+              (regime ? ` · ${regime}` : "")
+          : "尚无开仓冻榜（等整点首拍）";
+      })();
+      if ($("freezeLosersTitle")) {
+        $("freezeLosersTitle").textContent = `冻跌榜 · 空 · ${freezeKindTitle}`;
+      }
+      if ($("freezeGainersTitle")) {
+        $("freezeGainersTitle").textContent = `冻涨榜 · 多 · ${freezeKindTitle}`;
+      }
+      if ($("freezeLosersMeta")) $("freezeLosersMeta").textContent = freezeMetaBase;
+      if ($("freezeGainersMeta")) $("freezeGainersMeta").textContent = freezeMetaBase;
+      if ($("longBoardMeta")) {
+        const hint = activeSide === "long" ? "今日开多" : "今日开空·仅参考";
+        $("longBoardMeta").textContent = b.ok
+          ? `${hint}${regime ? ` · ${regime}` : ""}`
+          : "—";
+      }
+      if ($("longBoardTitle")) {
+        $("longBoardTitle").textContent = "涨幅榜 · 多";
+      }
+      if ($("longBoardCol")) {
+        const freezeOnly = !!(
+          meta.chart_freeze_only ||
+          meta.bj01_rev_entry ||
+          b.chart_freeze_only ||
+          b.bj01_rev_entry ||
+          chartOnlyBook() === "D"
+        );
+        $("longBoardCol").style.display = freezeOnly ? "none" : (showLong ? "" : "none");
+      }
+      if ($("liveBoardCol")) {
+        const freezeOnly = !!(
+          meta.chart_freeze_only ||
+          meta.bj01_rev_entry ||
+          b.chart_freeze_only ||
+          b.bj01_rev_entry ||
+          chartOnlyBook() === "D"
+        );
+        $("liveBoardCol").style.display = freezeOnly ? "none" : "";
+      }
+      const wrap = $("boards-wrap");
+      if (wrap) {
+        const freezeOnly = !!(
+          meta.chart_freeze_only ||
+          meta.bj01_rev_entry ||
+          b.chart_freeze_only ||
+          b.bj01_rev_entry ||
+          chartOnlyBook() === "D"
+        );
+        wrap.classList.toggle("freeze-only", freezeOnly);
+      }
+      const setFreezeEmpty = (id, msg) => {
+        if ($(id)) $(id).innerHTML = `<tr><td colspan="6" class="muted">${msg}</td></tr>`;
+      };
+      if (b.loading) {
+        if ($("boardBody")) $("boardBody").innerHTML = `<tr><td colspan="5" class="muted">加载中…</td></tr>`;
+        setFreezeEmpty("boardFreezeLosersBody", "加载中…");
+        setFreezeEmpty("boardFreezeGainersBody", "加载中…");
+        if ($("boardLongBody")) $("boardLongBody").innerHTML = `<tr><td colspan="5" class="muted">加载中…</td></tr>`;
+        return;
+      }
+      if (b.ok === false) {
+        if ($("boardBody")) {
+          $("boardBody").innerHTML =
+            `<tr><td colspan="5" class="sell">${b.error || "榜单失败（检查能否访问 www.okx.com）"}</td></tr>`;
+        }
+        setFreezeEmpty("boardFreezeLosersBody", "—");
+        setFreezeEmpty("boardFreezeGainersBody", "—");
+        if ($("boardLongBody")) {
+          $("boardLongBody").innerHTML = `<tr><td colspan="5" class="muted">—</td></tr>`;
+        }
+        return;
+      }
+      renderBoardGates(b.board_gates);
+      renderDenyList(b);
+      const boardOk = !!(b.board_gates && b.board_gates.ok);
+      const denied = denySetFrom(b);
+      const tickerPicks = new Set(b.ticker_pick_insts || []);
+      const shortFreezePicks = new Set(b.pick_short_insts || b.pick_insts || []);
+      const longFreezePicks = new Set(b.pick_long_insts || []);
+      // 右：实时跌幅榜
+      fillBoardRows($("boardBody"), b.losers || [], tickerPicks, boardOk, "short", denied);
+      // 左：冻跌 + 冻涨（始终双列，不随 activeSide 切换）
+      const frozeLosers = b.frozen_losers || [];
+      const frozeGainers = b.frozen_gainers || [];
+      if ($("boardFreezeLosersBody")) {
+        if (!frozeLosers.length) {
+          setFreezeEmpty("boardFreezeLosersBody", "尚无冻跌榜");
+        } else {
+          fillBoardRows(
+            $("boardFreezeLosersBody"),
+            frozeLosers,
+            shortFreezePicks,
+            true,
+            "short",
+            denied,
+            { showLivePx: true }
+          );
+        }
+      }
+      if ($("boardFreezeGainersBody")) {
+        if (!frozeGainers.length) {
+          setFreezeEmpty("boardFreezeGainersBody", "尚无冻涨榜");
+        } else {
+          fillBoardRows(
+            $("boardFreezeGainersBody"),
+            frozeGainers,
+            longFreezePicks,
+            true,
+            "long",
+            denied,
+            { showLivePx: true }
+          );
+        }
+      }
+      // 中：实时涨幅榜
+      if (showLong) {
+        const longPicks = new Set(b.pick_long_insts || []);
+        fillBoardRows($("boardLongBody"), b.gainers || [], longPicks, boardOk, "long", denied);
+      } else if ($("boardLongBody")) {
+        $("boardLongBody").innerHTML = "";
+      }
+    }
+
+    function legSide(l) {
+      return String(l.side || l.posSide || "short").toLowerCase() === "long" ? "long" : "short";
+    }
+
+    function renderLegs(legs) {
+      window._legs = legs || [];
+      const body = $("legsBody");
+      body.innerHTML = "";
+      if (!legs || !legs.length) {
+        body.innerHTML = `<tr><td colspan="9" class="muted">无持仓</td></tr>`;
+        return;
+      }
+      legs.forEach(l => {
+        const tr = document.createElement("tr");
+        const side = legSide(l);
+        tr.classList.add(side === "long" ? "pick-long" : "pick");
+        const mgn = l.margin != null && l.margin !== "" ? fmtN(l.margin, 2) + "U" : "—";
+        const curPx = l.markPx ?? l.last ?? l.px ?? l.mark;
+        let uplTxt = "—";
+        let uplCls = "muted";
+        if (l.upl != null && l.upl !== "" && Number.isFinite(+l.upl)) {
+          const u = +l.upl;
+          uplCls = u > 0 ? "ok" : u < 0 ? "sell" : "muted";
+          uplTxt = (u >= 0 ? "+" : "") + fmtN(u, 2);
+          let pct = null;
+          if (l.upl_pct != null && Number.isFinite(+l.upl_pct)) pct = +l.upl_pct;
+          else if (l.uplRatio != null && Number.isFinite(+l.uplRatio)) pct = +l.uplRatio * 100;
+          else {
+            const m = +l.margin;
+            if (m > 0) pct = (u / m) * 100;
+          }
+          if (pct != null && Number.isFinite(pct)) {
+            uplTxt += ` (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`;
+          }
+        }
+        const tip = [
+          side === "long" ? "多单" : "空单",
+          l.lever != null ? `杠杆 ${l.lever}x` : "",
+          l.notionalUsd != null ? `名义 ${fmtN(l.notionalUsd, 1)}U` : "",
+          curPx != null ? `标记 ${fmtPx(curPx)}` : "",
+        ].filter(Boolean).join(" · ");
+        tr.innerHTML =
+          `<td class="${side === "long" ? "ok" : "sell"}">${side === "long" ? "多" : "空"}</td>` +
+          `<td>${(l.inst_id||l.inst||"").split("-")[0]}</td>` +
+          `<td>${fmtPx(l.entry)}</td>` +
+          `<td>${fmtPx(curPx)}</td>` +
+          `<td class="sell">${fmtPx(l.sl)}</td>` +
+          `<td class="ok">${fmtPx(l.tp)}</td>` +
+          `<td>${l.sz}</td>` +
+          `<td title="${tip}">${mgn}</td>` +
+          `<td class="${uplCls}" title="${tip}">${uplTxt}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    function setBadge(action, live) {
+      const el = $("badge");
+      el.className = "";
+      const noWindow = live?.no_entry_window ?? meta.no_entry_window ?? true;
+      const canEnter = live?.can_enter ?? live?.in_entry_window ?? false;
+      if (noWindow) {
+        if (live?.consec_sl_cool_blocked || action === "consec_sl_cool") {
+          el.textContent = "连损冷静";
+        } else if (live?.loss_streak_blocked || action === "loss_streak_skip") {
+          el.textContent = "连亏日冷静";
+        } else if (canEnter) {
+          el.classList.add("hot");
+          el.textContent = action === "entered" ? `已开仓 · ${action}` : "可补位";
+        } else if (action === "hold") {
+          el.classList.add("hold");
+          el.textContent = "持仓中";
+        } else {
+          el.textContent = action || "监测中";
+        }
+        return;
+      }
+      if (canEnter || action === "entered") {
+        el.classList.add("hot");
+        el.textContent = `开窗 · ${action || ""}`;
+      } else if (action === "hold") {
+        el.classList.add("hold");
+        el.textContent = "持仓中";
+      } else {
+        el.textContent = action || "待机";
+      }
+    }
+
+let refreshing = false;
+
+    async function refreshLive() {
+      try {
+        const live = await jget("/api/live_board" + accountQs());
+        const L = live.latest || {};
+        $("lvAction").textContent = L.action || live.action || "—";
+        $("lvSession").textContent = L.session || "—";
+        $("lvEq").textContent = fmtN(L.equity ?? live.equity, 2);
+        const nLegs = (live.open_legs && live.open_legs.length) || L.open_legs || 0;
+        const maxSlots = live.max_slots || meta.max_slots || 8;
+        $("lvLegs").textContent = `${nLegs}/${maxSlots}`;
+        const nLong = live.n_long != null ? live.n_long : (live.open_legs || []).filter((x) => String(x.side || x.posSide || "").toLowerCase() === "long").length;
+        const nShort = live.n_short != null ? live.n_short : Math.max(0, nLegs - nLong);
+        if ($("lvSides")) $("lvSides").textContent = `多${nLong} / 空${nShort}`;
+        if ($("lvRegime")) {
+          const rg = live.regime || L.regime || "—";
+          const hedge = live.hedge_flow_side
+            ? ` · hedge=${live.hedge_flow_side === "long" ? "多" : "空"}`
+            : "";
+          const soft = live.soft_armed || L.soft_armed ? " · soft" : "";
+          const ls = live.loss_day_streak != null ? ` · 连亏日${live.loss_day_streak}` : "";
+          $("lvRegime").textContent = `${rg}${hedge}${ls}${soft}`;
+        }
+        if (live.subtitle || meta.subtitle) {
+          $("cfgLine").textContent = live.subtitle || meta.subtitle;
+        }
+        if (live.book || live.star || meta.book) {
+          applyBookChrome(
+            live.book || meta.book,
+            live.star || meta.star,
+            live.book_label || meta.book_label
+          );
+        }
+        $("lvNext").textContent = live.entry_status || live.next_window || "—";
+        const nextLabel = live.entry_label || meta.entry_label || "补位";
+        if ($("lvNextLabel")) $("lvNextLabel").textContent = nextLabel;
+        if (live.confirm_live) $("lvConfirm").textContent = live.confirm_live;
+        setBadge(L.action || live.action, live);
+        renderLegs(live.open_legs || L.legs || []);
+        const src = live.legs_source === "okx_account" ? "OKX账户" : "本地runs状态";
+        const acc = live.account || currentAccount || "default";
+        const bookTag = live.book || meta.book || "";
+        const root = (live.data_root || "").replace(/\\/g, "/");
+        const shortRoot = root.length > 42 ? "…" + root.slice(-40) : root;
+        const mgnSum =
+          live.margin_total != null && live.margin_total > 0
+            ? ` · 保证金合计 ${fmtN(live.margin_total, 2)}U`
+            : "";
+        let uplSumTxt = "";
+        if (live.upl_total != null && Number.isFinite(+live.upl_total)) {
+          const u = +live.upl_total;
+          uplSumTxt = ` · 浮盈合计 ${u >= 0 ? "+" : ""}${fmtN(u, 2)}U`;
+        } else {
+          const legsNow = live.open_legs || L.legs || [];
+          let uplSum = 0;
+          let uplN = 0;
+          legsNow.forEach((x) => {
+            if (x && x.upl != null && Number.isFinite(+x.upl)) {
+              uplSum += +x.upl;
+              uplN += 1;
+            }
+          });
+          if (uplN > 0) {
+            uplSumTxt = ` · 浮盈合计 ${uplSum >= 0 ? "+" : ""}${fmtN(uplSum, 2)}U`;
+          }
+        }
+        $("legsMeta").textContent =
+          `${bookTag ? bookTag + " · " : ""}${acc} · ${src} · key${live.key_hint || "?"}${mgnSum}${uplSumTxt}` +
+          (shortRoot ? ` · ${shortRoot}` : "");
+        const noWindow = live.no_entry_window ?? meta.no_entry_window ?? true;
+        const canEnter = live.can_enter ?? live.in_entry_window ?? false;
+        const liveHint = noWindow
+          ? (canEnter ? "无窗可补位" : "无窗监测")
+          : (canEnter ? "开窗中" : "待机");
+        $("foot").textContent =
+          `${bookTag || "A"} · ${acc} · ${new Date().toLocaleTimeString()} · ${src} · ${liveHint}`;
+      } catch (e) {
+        $("foot").textContent = "live刷新失败: " + e;
+      }
+    }
+
+    async function refreshBoard(forceMeta) {
+      if (refreshing) return;
+      refreshing = true;
+      try {
+        if (!metaLoaded || forceMeta) {
+          await reloadMetaForAccount();
+          bindBookTabs();
+        }
+        const board = await jget("/api/board" + accountQs());
+        renderBoard(board);
+        if (board.book || board.star) {
+          applyBookChrome(board.book, board.star, board.book_label);
+        }
+        const src = board.source || "tickers";
+        const bk = board.book || meta.book || "";
+        $("foot").textContent =
+          `${bk ? bk + " · " : ""}刷新 ${new Date().toLocaleTimeString()} · board=${src} elig=${board.n_elig || 0}`;
+      } catch (e) {
+        $("badge").textContent = "榜单刷新失败";
+        $("foot").textContent = String(e);
+      } finally {
+        refreshing = false;
+      }
+    }
+
+    $("badge").textContent = "监测中";
+    bindBookTabs();
+    refreshLive();
+    refreshBoard();
+    let liveMs = 1500, boardMs = 2000;
+    (async () => {
+      try {
+        const m = await jget("/api/meta" + accountQs());
+        if (m.ui_poll_live_ms) liveMs = +m.ui_poll_live_ms;
+        if (m.ui_poll_board_ms) boardMs = +m.ui_poll_board_ms;
+        if (m.low_spec) {
+          $("foot").textContent = "低配模式 · 已降低刷新频率";
+        }
+      } catch (_) {}
+      setInterval(refreshLive, liveMs);
+      setInterval(() => refreshBoard(false), boardMs);
+    })();
+  </script>
+</body>
+</html>

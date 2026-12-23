@@ -1,0 +1,197 @@
+{
+  "name": "xau_orb_risk_lever",
+  "live": false,
+  "inst_id": "XAU-USDT-SWAP",
+  "equity0": 500.0,
+  "recommend": {
+    "label": "best_risk_adjusted",
+    "signal": "dna_once",
+    "risk_frac": 0.06,
+    "lever": 20.0,
+    "margin_cap": 0.8,
+    "cool": 30,
+    "sl_pts": 22.0,
+    "rr": 1.2,
+    "windows": {
+      "14d": {
+        "n": 7,
+        "pnl": 207.2,
+        "wr": 85.7,
+        "dd": 6.8,
+        "ret_pct": 41.4,
+        "avg": 29.6,
+        "calmar": 6.1,
+        "equity1": 707.2
+      },
+      "30d": {
+        "n": 19,
+        "pnl": 439.1,
+        "wr": 73.7,
+        "dd": 11.9,
+        "ret_pct": 87.8,
+        "avg": 23.11,
+        "calmar": 7.39,
+        "equity1": 939.1
+      },
+      "60d": {
+        "n": 40,
+        "pnl": 778.7,
+        "wr": 62.5,
+        "dd": 15.2,
+        "ret_pct": 155.7,
+        "avg": 19.47,
+        "calmar": 10.26,
+        "equity1": 1278.7
+      },
+      "180d": {
+        "n": 117,
+        "pnl": 1558.7,
+        "wr": 59.0,
+        "dd": 30.8,
+        "ret_pct": 311.7,
+        "avg": 13.32,
+        "calmar": 10.12,
+        "equity1": 2058.7
+      },
+      "365d": {
+        "n": 222,
+        "pnl": 2523.0,
+        "wr": 56.8,
+        "dd": 37.6,
+        "ret_pct": 504.6,
+        "avg": 11.36,
+        "calmar": 13.43,
+        "equity1": 3023.0
+      }
+    },
+    "g14_365": true
+  },
+  "alt_max_pnl": {
+    "label": "max_year_pnl",
+    "signal": "dna_once",
+    "risk_frac": 0.06,
+    "lever": 20.0,
+    "margin_cap": 0.8,
+    "cool": 30,
+    "sl_pts": 22.0,
+    "rr": 1.2,
+    "windows": {
+      "14d": {
+        "n": 7,
+        "pnl": 207.2,
+        "wr": 85.7,
+        "dd": 6.8,
+        "ret_pct": 41.4,
+        "avg": 29.6,
+        "calmar": 6.1,
+        "equity1": 707.2
+      },
+      "30d": {
+        "n": 19,
+        "pnl": 439.1,
+        "wr": 73.7,
+        "dd": 11.9,
+        "ret_pct": 87.8,
+        "avg": 23.11,
+        "calmar": 7.39,
+        "equity1": 939.1
+      },
+      "60d": {
+        "n": 40,
+        "pnl": 778.7,
+        "wr": 62.5,
+        "dd": 15.2,
+        "ret_pct": 155.7,
+        "avg": 19.47,
+        "calmar": 10.26,
+        "equity1": 1278.7
+      },
+      "180d": {
+        "n": 117,
+        "pnl": 1558.7,
+        "wr": 59.0,
+        "dd": 30.8,
+        "ret_pct": 311.7,
+        "avg": 13.32,
+        "calmar": 10.12,
+        "equity1": 2058.7
+      },
+      "365d": {
+        "n": 222,
+        "pnl": 2523.0,
+        "wr": 56.8,
+        "dd": 37.6,
+        "ret_pct": 504.6,
+        "avg": 11.36,
+        "calmar": 13.43,
+        "equity1": 3023.0
+      }
+    },
+    "g14_365": true
+  },
+  "alt_low_dd": {
+    "label": "low_drawdown",
+    "signal": "dna_once",
+    "risk_frac": 0.06,
+    "lever": 10.0,
+    "margin_cap": 0.8,
+    "cool": 30,
+    "sl_pts": 22.0,
+    "rr": 1.2,
+    "windows": {
+      "14d": {
+        "n": 7,
+        "pnl": 142.5,
+        "wr": 85.7,
+        "dd": 4.6,
+        "ret_pct": 28.5,
+        "avg": 20.35,
+        "calmar": 6.16,
+        "equity1": 642.5
+      },
+      "30d": {
+        "n": 19,
+        "pnl": 296.7,
+        "wr": 73.7,
+        "dd": 8.8,
+        "ret_pct": 59.3,
+        "avg": 15.62,
+        "calmar": 6.71,
+        "equity1": 796.7
+      },
+      "60d": {
+        "n": 40,
+        "pnl": 479.5,
+        "wr": 62.5,
+        "dd": 10.6,
+        "ret_pct": 95.9,
+        "avg": 11.99,
+        "calmar": 9.05,
+        "equity1": 979.5
+      },
+      "180d": {
+        "n": 117,
+        "pnl": 881.8,
+        "wr": 59.0,
+        "dd": 19.2,
+        "ret_pct": 176.4,
+        "avg": 7.54,
+        "calmar": 9.19,
+        "equity1": 1381.8
+      },
+      "365d": {
+        "n": 222,
+        "pnl": 1331.7,
+        "wr": 56.8,
+        "dd": 26.8,
+        "ret_pct": 266.3,
+        "avg": 6.0,
+        "calmar": 9.94,
+        "equity1": 1831.7
+      }
+    },
+    "g14_365": true
+  },
+  "note": "在 DNA 信号上扫风险/杠杆/保证金；仓位=min(风险张数, 保证金×杠杆可开张数)",
+  "detail": "D:\\okxuai\\runs\\backtest_xau_orb_risk_lever.json"
+}

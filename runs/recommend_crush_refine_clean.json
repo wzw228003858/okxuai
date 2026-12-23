@@ -1,0 +1,76 @@
+{
+  "name": "meme_light+cool1",
+  "extra": {
+    "max_meme_frac": 0.4,
+    "cool_after_loss": 1
+  },
+  "lever": 2.0,
+  "windows": {
+    "30d": {
+      "n": 18,
+      "skipped": 12,
+      "win": 61.11,
+      "pnl": 200.9,
+      "dd": 27.66,
+      "ret_pct": 40.18,
+      "equity1": 700.9
+    },
+    "60d": {
+      "n": 33,
+      "skipped": 27,
+      "win": 72.73,
+      "pnl": 605.56,
+      "dd": 19.51,
+      "ret_pct": 121.11,
+      "equity1": 1105.56
+    },
+    "90d": {
+      "n": 49,
+      "skipped": 41,
+      "win": 73.47,
+      "pnl": 1001.92,
+      "dd": 15.14,
+      "ret_pct": 200.38,
+      "equity1": 1501.92
+    },
+    "180d": {
+      "n": 61,
+      "skipped": 52,
+      "win": 72.13,
+      "pnl": 1622.56,
+      "dd": 11.21,
+      "ret_pct": 324.51,
+      "equity1": 2122.56
+    }
+  },
+  "segments": {
+    "green_segs": "3/3",
+    "seg_pnls": [
+      200.9,
+      404.7,
+      396.4
+    ]
+  },
+  "Δpnl": -249.73,
+  "Δdd": -20.48,
+  "vs_baseline": {
+    "baseline_180": {
+      "n": 113,
+      "skipped": 0,
+      "win": 63.72,
+      "pnl": 1872.29,
+      "dd": 31.69,
+      "ret_pct": 374.46,
+      "equity1": 2372.29
+    },
+    "candidate_180": {
+      "n": 61,
+      "skipped": 52,
+      "win": 72.13,
+      "pnl": 1622.56,
+      "dd": 11.21,
+      "ret_pct": 324.51,
+      "equity1": 2122.56
+    }
+  }
+}

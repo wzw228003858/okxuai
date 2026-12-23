@@ -1,0 +1,54 @@
+{
+  "name": "gold_web_learn_daily_2_5",
+  "live": false,
+  "equity0": 4500,
+  "period": "2026-06-01 → cache end (~67日历日)",
+  "learned_online": {
+    "asia_london_breakout": "亚洲盘箱体 → 伦敦突破（Bitget/MQL/United Kings）",
+    "asia_sweep_reverse": "伦敦扫亚洲高低点后反转（ICT/SMC Judas 简化）",
+    "ny_orb": "纽约扩张窗 ORB（对应 GC COMEX/NY 思路）",
+    "killzones": "只做伦敦+纽约流动性窗口，不推荐全天刷单",
+    "risk_note": "公开资料普遍写单笔风险约1–2%账户；几乎没人把「每天权益+2~5%」写成可验证常态"
+  },
+  "implemented_and_tested": [
+    "Asia→London breakout（缓冲/区间过滤/可选1H）",
+    "Asia sweep reverse",
+    "NY ORB",
+    "Dual London+NY",
+    "对照：既有 DNA London ORB"
+  ],
+  "result": {
+    "goal_daily_2_to_5_high_green": 0,
+    "near": 0,
+    "best_effort": {
+      "name": "dna_once + risk4% / L10 / m65%",
+      "avg_calendar_day_ret": 1.01,
+      "green_rate_calendar": 44.1,
+      "pct_days_with_ret_in_2_5": 41.2,
+      "red_days": 15,
+      "pnl_since_jun1": 4219,
+      "note": "有单日子收益常落在数个百分点，但大量无单日把「日历日均」拉低；红盘仍约15天"
+    },
+    "aggressive_dna": {
+      "avg_ret": 2.79,
+      "green_rate": 44.1,
+      "days_in_2_5_band": 0,
+      "note": "日均被大阳线拉高，很多天>5%或大亏，不是稳定落在2–5%带"
+    },
+    "web_asia_london_ny": "同期大多日均≈0或略负，绿盘率远低于 DNA"
+  },
+  "verdict": "学了网上主流黄金时段策略并回测后：仍找不到「日历日综合稳定 2%–5%」的自动规则。最接近仍是 DNA 伦敦ORB 均衡仓位（日均约1%、约四成日子落在2–5%带，但红盘不少）。",
+  "why_hard": [
+    "2%每日复利约两月≈3–4倍本金，公开规则策略极少能稳定如此",
+    "黄金高频/突破假突破多，Maker 费用对刷单不友好",
+    "朋友「几乎全日绿」与回测红盘结构不匹配"
+  ],
+  "recommend_runnable": {
+    "strategy": "XAU DNA London ORB",
+    "risk_frac": 0.04,
+    "lever": 10,
+    "margin_cap": 0.65,
+    "expect": "可自动、相对稳；不要按每天2–5%权益预期"
+  },
+  "detail": "runs/backtest_gold_web_learn.json"
+}

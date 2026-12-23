@@ -1,0 +1,72 @@
+{
+  "name": "window_vs_no_window",
+  "live": false,
+  "fixed_last_1y": {
+    "with_window": {
+      "equity0": 500.0,
+      "equity_end": 4260721.3,
+      "pnl": 4260221.3,
+      "ret_pct": 852044.26,
+      "dd": 64.91,
+      "min_eq": 432.11,
+      "blew": false,
+      "blew_day": null,
+      "n_enter": 3288,
+      "n_exit": 3285,
+      "n_tp": 2498,
+      "n_sl": 508,
+      "n_maxhold": 277,
+      "n_skip_cool": 908,
+      "win_exit_pct": 77.4,
+      "max_slots": 6,
+      "allow_same_hour_refill": false,
+      "range": "2025-08-10->2026-08-10"
+    },
+    "no_window": {
+      "equity0": 500.0,
+      "equity_end": 9285129.17,
+      "pnl": 9284629.17,
+      "ret_pct": 1856925.83,
+      "dd": 64.83,
+      "min_eq": 432.11,
+      "blew": false,
+      "blew_day": null,
+      "n_enter": 3337,
+      "n_exit": 3334,
+      "n_tp": 2542,
+      "n_sl": 508,
+      "n_maxhold": 282,
+      "n_skip_cool": 906,
+      "win_exit_pct": 77.6,
+      "max_slots": 6,
+      "allow_same_hour_refill": true,
+      "range": "2025-08-10->2026-08-10"
+    }
+  },
+  "random12_summary": {
+    "with_window": {
+      "n": 12,
+      "pos": 12,
+      "blew": 0,
+      "med_pnl": 684057.6,
+      "mean_pnl": 628297.0,
+      "min_pnl": 11634.8,
+      "max_pnl": 1498819.9,
+      "med_dd": 76.7,
+      "max_dd": 88.3
+    },
+    "no_window": {
+      "n": 12,
+      "pos": 12,
+      "blew": 0,
+      "med_pnl": 1951455.2,
+      "mean_pnl": 2317887.5,
+      "min_pnl": 10246.9,
+      "max_pnl": 7008816.2,
+      "med_dd": 78.2,
+      "max_dd": 91.3
+    }
+  },
+  "verdict": "最近1年 no_window相对with_window Δpnl=+5024407.9; random12 med 684057.6→1951455.2",
+  "detail": "D:\\okxuai\\runs\\bt_flows\\compare_window_vs_no_window.json"
+}

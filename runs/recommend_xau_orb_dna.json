@@ -1,0 +1,56 @@
+{
+  "name": "xau_orb_v3_dna_filter",
+  "live": false,
+  "equity0": 500,
+  "inst_id": "XAU-USDT-SWAP",
+  "base": {
+    "strategy": "london_orb_1h_filter",
+    "sl_pts": 22,
+    "rr": 1.2,
+    "side_tf": 60,
+    "risk_frac": 0.03,
+    "once_per_day": true,
+    "365d_pnl": 411.5,
+    "n": 266
+  },
+  "dna_keep": [
+    "ORB区间约 8–18 点（尤其 8–12）",
+    "突破很浅：刚越过区间 0–0.5 点就跟",
+    "UTC 11–14 入场（北京约 19–22 点）质量最高",
+    "开盘 3 小时以后的单（after 180m）样本里很赚",
+    "1H 趋势力度较强（gap≥30bps）更好",
+    "波动别太死：15m ATR≥5 的时段反而更赚"
+  ],
+  "dna_kick": [
+    "ORB区间 < 5 点（假突破多）",
+    "UTC 10 点入场（14单胜率14%，合计约-109U）",
+    "开盘后 90–180 分钟入场（胜率约30%，约-94U）",
+    "突破幅度落在 1.5–3 点（追了一截又不够强）",
+    "1H 趋势力度落在 5–15bps 的「半吊子趋势」",
+    "周五相对最差（轻亏）"
+  ],
+  "recommended_filter": {
+    "name": "combo_kick_rng5_h10_brk15_3",
+    "rules_zh": [
+      "伦敦区间宽度必须 ≥ 5 点，否则当天不做",
+      "UTC 10:00–10:59 禁止开仓（北京约 18:00–18:59）",
+      "突破距离若在 1.5–3.0 点之间，视为劣质追价，跳过（等更浅或更强的突破日）"
+    ],
+    "effect_on_same_365d_trades": {
+      "kept_n": 178,
+      "pnl": 564.7,
+      "delta_pnl": 153.2,
+      "delta_dd": -16.9,
+      "note": "回撤下降约17个百分点，利润上升；前后半年都绿"
+    },
+    "simpler_alt": {
+      "name": "combo_kick_rng5_hour10",
+      "rules_zh": ["区间≥5", "禁止UTC10"],
+      "delta_pnl": 122.6,
+      "delta_dd": -8.0,
+      "note": "规则更少，过拟合风险更低，仍明显好于原版"
+    }
+  },
+  "caution": "共性从同一年交易里挖出，存在过拟合。已做前后半年拆分均绿；上线前建议再纸交易观察。",
+  "detail": "runs/analyze_xau_orb_trade_dna.json"
+}

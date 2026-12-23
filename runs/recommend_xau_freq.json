@@ -1,0 +1,35 @@
+{
+  "name": "xau_freq_vs_stable",
+  "inst_id": "XAU-USDT-SWAP",
+  "equity0": 500,
+  "live": false,
+  "cache_days": 419.2,
+  "question": "频繁开仓还能稳定盈利？",
+  "answer": "在本库约420天1m缓存、Maker 2bps、≥5单/天约束下：未找到14+30+60+180+365全绿的高频策略。",
+  "evidence": {
+    "soft_avg_ge5pd": {
+      "swept": 916,
+      "green60": 0,
+      "green180": 0,
+      "green365": 0,
+      "best_short": "14+30可小赚(~10单/天)，60/180/365必回撤；例 soft14/tp18/add15 30d+2 / 365d-169"
+    },
+    "orb_1h_stable": {
+      "per_day": 0.73,
+      "params": {"sl_pts": 22, "rr": 1.2, "side_tf": 60, "once_per_day": true, "risk_frac": 0.03},
+      "365d_pnl": 425.2,
+      "note": "满年稳健，但不频繁"
+    },
+    "orb_1h_multi": {
+      "per_day": "1.0~1.2",
+      "365d": "仍绿但利润低于每日一单",
+      "note": "放开多单也到不了真正高频"
+    }
+  },
+  "recommendation": {
+    "want_stable_xau": "伦敦ORB + 1H过滤，约0.7单/天（见 recommend_xau_native.json）",
+    "want_frequent_profit": "优先 ETH soft-avg Maker（约20单/天，多窗口绿）",
+    "xau_high_freq": "不建议当稳定策略；短窗可纸面观察，长窗期望为负"
+  },
+  "detail": ["runs/backtest_xau_freq.json", "runs/backtest_xau_orb_v3_1y.json"]
+}

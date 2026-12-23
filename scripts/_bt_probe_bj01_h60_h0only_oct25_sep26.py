@@ -1,0 +1,167 @@
+# -*- coding: utf-8 -*-
+"""D 打板基线（保险柜 0.6）：只开 0 点，1 点不开。台账月每月重开 500。不改台账。"""
+from __future__ import annotations
+
+import calendar
+import csv
+import json
+import os
+import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+os.environ["BT_SKIP_UNIVERSE_SYNC"] = "1"
+os.environ["BT_TRACK"] = "1m"
+os.environ["BT_FINE_BAR"] = ""
+os.environ.pop("BT_INTRA_NO_PERSIST", None)
+os.environ.pop("BT_INTRA_NO_SUBMIN", None)
+os.environ["BT_HOLD_GATE"] = "1m"
+os.environ["BT_KEEP_TRADES"] = "0"
+os.environ["BT_EARLY_ELIM"] = "0"
+os.environ.setdefault("BT_WORKERS", "2")
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
+import _overnight_ac_opt_loop as ovn  # noqa: E402
+from _bt_probe_bj01_sm08L_ablation_oct25_sep26 import FULL  # noqa: E402
+from _bt_probe_bj01_strip_ablation import CORE  # noqa: E402
+from okxuai.f_major_up import apply_spec_to_bt_kwargs, get_spec  # noqa: E402
+
+FLOW = ROOT / "runs" / "bt_flows"
+OUT = FLOW / "F_probe_bj01_h60_h0only_sleeve06_oct25_sep26.json"
+MONTHS = [
+    "oct25", "nov25", "dec25", "jan26", "feb26", "mar26",
+    "apr26", "may26", "jun26", "jul26", "aug26", "sep26",
+]
+REF = {
+    "oct25": 970.9, "nov25": 418.2, "dec25": 530.1, "jan26": 1265.4,
+    "feb26": 495.6, "mar26": 504.9, "apr26": 1145.1, "may26": 1345.4,
+    "jun26": 1520.4, "jul26": 659.5, "aug26": 564.4, "sep26": 603.3,
+}
+TAG = "A_bj01_h60_h0_slv"
+
+
+def _month_end(lab: str) -> str:
+    _lab, start, _end = ovn._win(lab)
+    y, m, _ = (int(x) for x in start.split("-"))
+    return f"{y:04d}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}"
+
+
+MONTH_END = {lab: _month_end(lab) for lab in MONTHS}
+
+
+def _ov() -> dict:
+    ov = apply_spec_to_bt_kwargs(dict(ovn.BASE_A), get_spec("off"))
+    ov.update(CORE)
+    ov.update(FULL)
+    ov["bj01_entry_hours"] = (0,)
+    ov["bj01_clock_shift_h"] = 0
+    ov["entry_refill_wait_sec"] = 0.0
+    ov["dead_leg_min"] = 0.0
+    ov["keep_trades"] = False
+    ov["stop_at_min_eq"] = False
+    ov["risk_sleeve_frac"] = 0.6
+    ov["risk_sleeve_seed"] = float(ovn.EQ0)
+    assert tuple(ov["bj01_entry_hours"]) == (0,)
+    assert abs(float(ov["risk_sleeve_frac"]) - 0.6) < 1e-12
+    assert int(ov.get("ct_shape_max_hold_min") or 0) == 60
+    return ov
+
+
+def _last_eq(tag: str, lab: str) -> dict:
+    p = FLOW / f"F_overnight_{tag}_{lab}_daily.csv"
+    last = None
+    with p.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            last = row
+    assert last and str(last.get("日期") or "") == MONTH_END[lab], lab
+    return {
+        "eq": round(float(last["已实现权益"]), 1),
+        "dd": round(float(last.get("累计最大回撤%") or 0), 2),
+        "end": last.get("日期"),
+    }
+
+
+def _chain(eqs: list[float]) -> float:
+    x = 500.0
+    for eq in eqs:
+        x *= eq / 500.0
+    return x
+
+
+def _workers(n_jobs: int) -> int:
+    n = os.cpu_count() or 8
+    cap = max(1, min(16, n - 2))
+    return max(1, min(cap, n_jobs, int(os.environ.get("BT_WORKERS") or 2)))
+
+
+def main() -> None:
+    ov = _ov()
+    jobs = []
+    for lab in MONTHS:
+        p = FLOW / f"F_overnight_{TAG}_{lab}_daily.csv"
+        try:
+            p.unlink(missing_ok=True)
+        except Exception:
+            pass
+        jobs.append((TAG, "A", lab, ov, "1m"))
+    workers = _workers(len(jobs))
+    keep_ms = ovn._ms(ovn._win(MONTHS[0])[1])
+    last_ms = ovn._ms(ovn._win(MONTHS[-1])[2]) - ovn.bt.HOUR_MS
+    print(f"jobs={len(jobs)} workers={workers} knife=h0only vs baseline sum={sum(REF.values()):.1f}", flush=True)
+    by: dict[str, dict] = {}
+    with ProcessPoolExecutor(
+        max_workers=workers, initializer=ovn._init, initargs=(keep_ms, last_ms)
+    ) as ex:
+        futs = {ex.submit(ovn._run_one, j): j for j in jobs}
+        for fut in as_completed(futs):
+            tag, _b, lab, _ovk, _p = futs[fut]
+            try:
+                r = fut.result()
+                if r.get("error"):
+                    raise RuntimeError(str(r.get("error")))
+                le = _last_eq(tag, lab)
+                row = {
+                    **le,
+                    "n_enter": int(r.get("n_enter") or 0),
+                    "n_sl": int(r.get("n_sl") or 0),
+                    "n_trail": int(r.get("n_trail") or 0),
+                    "base_eq": REF[lab],
+                    "delta": round(float(le["eq"]) - REF[lab], 1),
+                }
+                by[lab] = row
+                print(
+                    f"  h0/{lab} eq={row['eq']}({row['dd']}) vs {row['base_eq']} Δ={row['delta']:+.1f} "
+                    f"ent={row['n_enter']} sl={row['n_sl']} trail={row['n_trail']}",
+                    flush=True,
+                )
+            except Exception as e:
+                by[lab] = {"error": str(e)}
+                print(f"  FAIL h0/{lab}: {e}", flush=True)
+    done = [lab for lab in MONTHS if by.get(lab, {}).get("eq") is not None]
+    summary: dict = {
+        "note": "D sleeve baseline, bj01_entry_hours=(0,) only, monthly reseed 500, risk_sleeve 0.6. Ledger untouched.",
+        "by_month": by,
+        "done": done,
+    }
+    if done:
+        eqs = [float(by[lab]["eq"]) for lab in done]
+        summary["sum"] = round(sum(eqs), 1)
+        summary["sum_base"] = round(sum(REF[lab] for lab in done), 1)
+        summary["sum_delta"] = round(summary["sum"] - summary["sum_base"], 1)
+        if len(done) == len(MONTHS):
+            summary["chain"] = round(_chain(eqs), 1)
+            summary["chain_base"] = round(_chain([REF[m] for m in MONTHS]), 1)
+        worst = min(done, key=lambda lab: by[lab]["delta"])
+        summary["worst"] = {"lab": worst, "delta": by[worst]["delta"]}
+        print(
+            f"== h0only sum={summary['sum']} Δ={summary['sum_delta']:+.1f} "
+            f"chain={summary.get('chain')} worst={worst}{by[worst]['delta']:+.1f}",
+            flush=True,
+        )
+    OUT.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"wrote {OUT}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

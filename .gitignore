@@ -1,0 +1,77 @@
+# secrets — never commit live keys
+.env
+.env.*
+!.env.example
+accounts/*.env
+!accounts/_example.env
+!accounts/*.env.example
+!accounts/*.example
+dist/**/*.env
+!dist/**/_example.env
+!dist/**/*.env.example
+okxuai_live_D/**/*.env
+!okxuai_live_D/**/_example.env
+!okxuai_live_D/**/*.env.example
+
+# local caches / candles (tens of GB)
+data/
+vendor/
+dist/
+build/
+okxuai_live_D/
+okxuai_live_D.zip
+OKXUAI.exe_extracted/
+_tmp39/
+_extract/
+_pyz_extract/
+_pycdc/
+_pycdc.exe
+_pycdc.zip
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# logs / locks / live state
+*.log
+*.lock
+log.log
+okxuai_boot.log
+
+# runs: keep recommend / universe / ledgers only
+runs/**
+!runs/.gitkeep
+!runs/recommend*.json
+!runs/universe_wf_deny.json
+!runs/universe_wf_allow.json
+!runs/deny_useless_like.json
+!runs/*.md
+!runs/bt_flows/
+!runs/bt_flows/*.md
+
+# archives and bulky artifacts
+*.zip
+*.7z
+*.7z.*
+skills/*.zip
+skills/*.bin
+skills/*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# recovery / inspect scratch
+_inspect_*.txt
+_pxt_out.txt
+_decomp_err.txt
+_pycdc_err.txt
+_pydump_err.txt
+_unc_err.txt
+_load_pyc.py
+_recover_pyc.py
+_pyinstxtractor.py

@@ -1,0 +1,83 @@
+{
+  "name": "F_both_hours_sl12",
+  "sl": 0.12,
+  "gates": {
+    "kinds_allow": [
+      "crush_short_lose"
+    ],
+    "bj_hour_allow": [
+      0,
+      1
+    ],
+    "min_disp": 0.08,
+    "min_vol": 20000000.0,
+    "min_abs_ret": 0.03,
+    "max_abs_ret": 0.3,
+    "skip_btc_up": false
+  },
+  "top_n": 3,
+  "lever": 2.0,
+  "windows": {
+    "30d": {
+      "n": 30,
+      "win": 63.33,
+      "pnl": 1156.1,
+      "dd": 22.16,
+      "equity1": 1656.1,
+      "min_eq": 440.86,
+      "blew": false,
+      "blew_day": null,
+      "peak": 2096.67,
+      "range": "2026-07-01->2026-08-08"
+    },
+    "60d": {
+      "n": 60,
+      "win": 61.67,
+      "pnl": 2701.31,
+      "dd": 24.97,
+      "equity1": 3201.31,
+      "min_eq": 500.0,
+      "blew": false,
+      "blew_day": null,
+      "peak": 3641.88,
+      "range": "2026-05-20->2026-08-08"
+    },
+    "90d": {
+      "n": 90,
+      "win": 63.33,
+      "pnl": 4644.02,
+      "dd": 8.74,
+      "equity1": 5144.02,
+      "min_eq": 500.0,
+      "blew": false,
+      "blew_day": null,
+      "peak": 5584.6,
+      "range": "2026-03-25->2026-08-08"
+    },
+    "180d": {
+      "n": 180,
+      "win": 61.11,
+      "pnl": 5798.73,
+      "dd": 64.53,
+      "equity1": 6298.73,
+      "min_eq": 474.08,
+      "blew": false,
+      "blew_day": null,
+      "peak": 6739.3,
+      "range": "2025-12-11->2026-08-08"
+    },
+    "365d": {
+      "n": 61,
+      "win": 50.82,
+      "pnl": -500.0,
+      "dd": 99.94,
+      "equity1": 0.0,
+      "min_eq": -54.71,
+      "blew": true,
+      "blew_day": "2025-10-07",
+      "peak": 1003.08,
+      "range": "2025-07-06->2026-08-08"
+    }
+  },
+  "note": "BJ00+01 crush Top3, abs 3-30%, allow BTC up, 12% price SL"
+}

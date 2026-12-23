@@ -1,0 +1,488 @@
+{
+  "generated": "2026-09-14",
+  "updated": "2026-09-14",
+  "name": "deny_useless_like",
+  "method": "union: last1y + last2y + 2022→now same rule (avg_ret_pct < -1.0, n>=5, pnl<0); SL book 50% margin + exit_slip on SL",
+  "sources": [
+    {
+      "file": "runs/bt_flows/screen_profitable_coins_1y_compound.json",
+      "window": {
+        "start": "2025-09-14",
+        "end": "2026-09-14",
+        "days": 365
+      },
+      "rules": "all USDT-SWAP panel; BJ00+01 Top3→gate; 5x SL10% (book SL=50% margin + exit_slip=0.0015); cool≥40%; COMPOUND equity margin=eq*0.95/2/n_legs seed=500.0; no funding",
+      "sl_book_margin": 0.5,
+      "exit_slip_on_sl": 0.0015,
+      "toxic_n": 16,
+      "bases": [
+        "STABLE",
+        "LAB",
+        "SOON",
+        "USELESS",
+        "BILL",
+        "JELLYJELLY",
+        "OPG",
+        "MMT",
+        "KORU",
+        "ASTER",
+        "MOODENG",
+        "RAVE",
+        "APR",
+        "AVNT",
+        "UB",
+        "NES"
+      ]
+    },
+    {
+      "file": "runs/bt_flows/screen_profitable_coins_2y_compound.json",
+      "window": {
+        "start": "2024-09-14",
+        "end": "2026-09-14",
+        "days": 730
+      },
+      "rules": "all USDT-SWAP panel; BJ00+01 Top3→gate; 5x SL10% (book SL=50% margin + exit_slip=0.0015); cool≥40%; COMPOUND equity margin=eq*0.95/2/n_legs seed=500.0; no funding",
+      "sl_book_margin": 0.5,
+      "exit_slip_on_sl": 0.0015,
+      "toxic_n": 4,
+      "bases": [
+        "TURBO",
+        "MOODENG",
+        "POPCAT",
+        "UNI"
+      ],
+      "bases_added": [
+        "TURBO",
+        "POPCAT",
+        "UNI"
+      ]
+    },
+    {
+      "file": "runs/bt_flows/screen_profitable_coins_2022now_compound.json",
+      "window": {
+        "start": "2022-01-01",
+        "end": "2026-09-14",
+        "days": 1717
+      },
+      "rules": "all USDT-SWAP panel; BJ00+01 Top3→gate; 5x SL10% (book SL=50% margin + exit_slip=0.0015); cool≥40%; COMPOUND equity margin=eq*0.95/2/n_legs seed=500.0; no funding",
+      "sl_book_margin": 0.5,
+      "exit_slip_on_sl": 0.0015,
+      "toxic_n": 30,
+      "bases": [
+        "STABLE",
+        "GAS",
+        "LAB",
+        "METIS",
+        "BILL",
+        "OPG",
+        "MMT",
+        "GPS",
+        "JELLYJELLY",
+        "HBAR",
+        "KORU",
+        "GMX",
+        "CRO",
+        "IOTA",
+        "ASTER",
+        "WCT",
+        "RAVE",
+        "PENGU",
+        "APR",
+        "COMP",
+        "DOGE",
+        "TIA",
+        "GRT",
+        "AVNT",
+        "NOT",
+        "USELESS",
+        "UB",
+        "QTUM",
+        "PNUT",
+        "NES"
+      ],
+      "bases_added": [
+        "GAS",
+        "METIS",
+        "GPS",
+        "HBAR",
+        "GMX",
+        "CRO",
+        "IOTA",
+        "WCT",
+        "PENGU",
+        "COMP",
+        "DOGE",
+        "TIA",
+        "GRT",
+        "NOT",
+        "QTUM",
+        "PNUT"
+      ]
+    }
+  ],
+  "rules_note": "BJ00+01 Top3→gate SL10% screen (not identical to live anytime-8slot); toxic-name prior. deny/|r|≥30% do not occupy TopN (顺延).",
+  "ref": {
+    "inst": "USELESS-USDT-SWAP",
+    "n": 14,
+    "avg_ret_pct": -4.519,
+    "win_pct": 28.57,
+    "sl_pct": 50.0
+  },
+  "n": 35,
+  "bases": [
+    "STABLE",
+    "GAS",
+    "LAB",
+    "SOON",
+    "USELESS",
+    "METIS",
+    "BILL",
+    "JELLYJELLY",
+    "OPG",
+    "MMT",
+    "GPS",
+    "HBAR",
+    "KORU",
+    "GMX",
+    "CRO",
+    "IOTA",
+    "ASTER",
+    "TURBO",
+    "WCT",
+    "MOODENG",
+    "RAVE",
+    "PENGU",
+    "APR",
+    "COMP",
+    "DOGE",
+    "TIA",
+    "POPCAT",
+    "GRT",
+    "AVNT",
+    "UNI",
+    "NOT",
+    "UB",
+    "QTUM",
+    "PNUT",
+    "NES"
+  ],
+  "instruments": [
+    "STABLE-USDT-SWAP",
+    "GAS-USDT-SWAP",
+    "LAB-USDT-SWAP",
+    "SOON-USDT-SWAP",
+    "USELESS-USDT-SWAP",
+    "METIS-USDT-SWAP",
+    "BILL-USDT-SWAP",
+    "JELLYJELLY-USDT-SWAP",
+    "OPG-USDT-SWAP",
+    "MMT-USDT-SWAP",
+    "GPS-USDT-SWAP",
+    "HBAR-USDT-SWAP",
+    "KORU-USDT-SWAP",
+    "GMX-USDT-SWAP",
+    "CRO-USDT-SWAP",
+    "IOTA-USDT-SWAP",
+    "ASTER-USDT-SWAP",
+    "TURBO-USDT-SWAP",
+    "WCT-USDT-SWAP",
+    "MOODENG-USDT-SWAP",
+    "RAVE-USDT-SWAP",
+    "PENGU-USDT-SWAP",
+    "APR-USDT-SWAP",
+    "COMP-USDT-SWAP",
+    "DOGE-USDT-SWAP",
+    "TIA-USDT-SWAP",
+    "POPCAT-USDT-SWAP",
+    "GRT-USDT-SWAP",
+    "AVNT-USDT-SWAP",
+    "UNI-USDT-SWAP",
+    "NOT-USDT-SWAP",
+    "UB-USDT-SWAP",
+    "QTUM-USDT-SWAP",
+    "PNUT-USDT-SWAP",
+    "NES-USDT-SWAP"
+  ],
+  "stats": [
+    {
+      "base": "STABLE",
+      "n": 5,
+      "win_pct": 20.0,
+      "sl_pct": 80.0,
+      "avg_ret_pct": -6.342,
+      "src": "1y"
+    },
+    {
+      "base": "GAS",
+      "n": 13,
+      "win_pct": 23.08,
+      "sl_pct": 76.92,
+      "avg_ret_pct": -5.888,
+      "src": "2022now"
+    },
+    {
+      "base": "LAB",
+      "n": 22,
+      "win_pct": 31.82,
+      "sl_pct": 54.55,
+      "avg_ret_pct": -4.795,
+      "src": "1y"
+    },
+    {
+      "base": "SOON",
+      "n": 6,
+      "win_pct": 33.33,
+      "sl_pct": 50.0,
+      "avg_ret_pct": -4.526,
+      "src": "1y"
+    },
+    {
+      "base": "USELESS",
+      "n": 14,
+      "win_pct": 28.57,
+      "sl_pct": 50.0,
+      "avg_ret_pct": -4.519,
+      "src": "1y"
+    },
+    {
+      "base": "METIS",
+      "n": 5,
+      "win_pct": 0.0,
+      "sl_pct": 20.0,
+      "avg_ret_pct": -4.355,
+      "src": "2022now"
+    },
+    {
+      "base": "BILL",
+      "n": 10,
+      "win_pct": 20.0,
+      "sl_pct": 50.0,
+      "avg_ret_pct": -4.235,
+      "src": "1y"
+    },
+    {
+      "base": "JELLYJELLY",
+      "n": 10,
+      "win_pct": 40.0,
+      "sl_pct": 50.0,
+      "avg_ret_pct": -4.118,
+      "src": "1y"
+    },
+    {
+      "base": "OPG",
+      "n": 5,
+      "win_pct": 40.0,
+      "sl_pct": 60.0,
+      "avg_ret_pct": -3.978,
+      "src": "1y"
+    },
+    {
+      "base": "MMT",
+      "n": 5,
+      "win_pct": 40.0,
+      "sl_pct": 60.0,
+      "avg_ret_pct": -3.967,
+      "src": "1y"
+    },
+    {
+      "base": "GPS",
+      "n": 14,
+      "win_pct": 28.57,
+      "sl_pct": 57.14,
+      "avg_ret_pct": -3.919,
+      "src": "2022now"
+    },
+    {
+      "base": "HBAR",
+      "n": 5,
+      "win_pct": 40.0,
+      "sl_pct": 20.0,
+      "avg_ret_pct": -3.442,
+      "src": "2022now"
+    },
+    {
+      "base": "KORU",
+      "n": 7,
+      "win_pct": 42.86,
+      "sl_pct": 57.14,
+      "avg_ret_pct": -3.414,
+      "src": "1y"
+    },
+    {
+      "base": "GMX",
+      "n": 6,
+      "win_pct": 33.33,
+      "sl_pct": 33.33,
+      "avg_ret_pct": -3.272,
+      "src": "2022now"
+    },
+    {
+      "base": "CRO",
+      "n": 11,
+      "win_pct": 18.18,
+      "sl_pct": 45.45,
+      "avg_ret_pct": -3.13,
+      "src": "2022now"
+    },
+    {
+      "base": "IOTA",
+      "n": 5,
+      "win_pct": 40.0,
+      "sl_pct": 40.0,
+      "avg_ret_pct": -3.067,
+      "src": "2022now"
+    },
+    {
+      "base": "ASTER",
+      "n": 5,
+      "win_pct": 40.0,
+      "sl_pct": 40.0,
+      "avg_ret_pct": -2.981,
+      "src": "1y"
+    },
+    {
+      "base": "TURBO",
+      "n": 12,
+      "win_pct": 25.0,
+      "sl_pct": 33.33,
+      "avg_ret_pct": -2.937,
+      "src": "2y"
+    },
+    {
+      "base": "WCT",
+      "n": 10,
+      "win_pct": 40.0,
+      "sl_pct": 30.0,
+      "avg_ret_pct": -2.716,
+      "src": "2022now"
+    },
+    {
+      "base": "MOODENG",
+      "n": 5,
+      "win_pct": 40.0,
+      "sl_pct": 40.0,
+      "avg_ret_pct": -2.607,
+      "src": "1y"
+    },
+    {
+      "base": "RAVE",
+      "n": 10,
+      "win_pct": 40.0,
+      "sl_pct": 20.0,
+      "avg_ret_pct": -2.496,
+      "src": "1y"
+    },
+    {
+      "base": "PENGU",
+      "n": 18,
+      "win_pct": 27.78,
+      "sl_pct": 27.78,
+      "avg_ret_pct": -2.484,
+      "src": "2022now"
+    },
+    {
+      "base": "APR",
+      "n": 7,
+      "win_pct": 42.86,
+      "sl_pct": 42.86,
+      "avg_ret_pct": -2.434,
+      "src": "1y"
+    },
+    {
+      "base": "COMP",
+      "n": 19,
+      "win_pct": 42.11,
+      "sl_pct": 36.84,
+      "avg_ret_pct": -2.29,
+      "src": "2022now"
+    },
+    {
+      "base": "DOGE",
+      "n": 18,
+      "win_pct": 38.89,
+      "sl_pct": 27.78,
+      "avg_ret_pct": -2.244,
+      "src": "2022now"
+    },
+    {
+      "base": "TIA",
+      "n": 30,
+      "win_pct": 30.0,
+      "sl_pct": 20.0,
+      "avg_ret_pct": -2.242,
+      "src": "2022now"
+    },
+    {
+      "base": "POPCAT",
+      "n": 13,
+      "win_pct": 53.85,
+      "sl_pct": 30.77,
+      "avg_ret_pct": -2.027,
+      "src": "2y"
+    },
+    {
+      "base": "GRT",
+      "n": 20,
+      "win_pct": 20.0,
+      "sl_pct": 15.0,
+      "avg_ret_pct": -2.027,
+      "src": "2022now"
+    },
+    {
+      "base": "AVNT",
+      "n": 10,
+      "win_pct": 50.0,
+      "sl_pct": 50.0,
+      "avg_ret_pct": -1.972,
+      "src": "1y"
+    },
+    {
+      "base": "UNI",
+      "n": 5,
+      "win_pct": 20.0,
+      "sl_pct": 0.0,
+      "avg_ret_pct": -1.961,
+      "src": "2y"
+    },
+    {
+      "base": "NOT",
+      "n": 27,
+      "win_pct": 48.15,
+      "sl_pct": 25.93,
+      "avg_ret_pct": -1.732,
+      "src": "2022now"
+    },
+    {
+      "base": "UB",
+      "n": 16,
+      "win_pct": 37.5,
+      "sl_pct": 62.5,
+      "avg_ret_pct": -1.537,
+      "src": "1y"
+    },
+    {
+      "base": "QTUM",
+      "n": 5,
+      "win_pct": 40.0,
+      "sl_pct": 20.0,
+      "avg_ret_pct": -1.453,
+      "src": "2022now"
+    },
+    {
+      "base": "PNUT",
+      "n": 31,
+      "win_pct": 41.94,
+      "sl_pct": 45.16,
+      "avg_ret_pct": -1.381,
+      "src": "2022now"
+    },
+    {
+      "base": "NES",
+      "n": 5,
+      "win_pct": 20.0,
+      "sl_pct": 60.0,
+      "avg_ret_pct": -1.164,
+      "src": "1y"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "xau_london_orb_v3_1h_1y",
+  "inst_id": "XAU-USDT-SWAP",
+  "equity0": 500.0,
+  "live": false,
+  "strategy": "london_orb_1h_filter",
+  "cache_days": 419.2,
+  "params": {
+    "sl_pts": 22,
+    "rr": 1.2,
+    "side_tf": 60,
+    "require_tf": true,
+    "max_hold": 360,
+    "cool": 45,
+    "risk_frac": 0.03,
+    "margin_cap": 0.5,
+    "trade_end_utc": 16,
+    "once_per_day": true,
+    "orb_utc": [7, 8],
+    "lever": 10,
+    "fee": 0.0002,
+    "ctVal": 0.001
+  },
+  "verdict": {
+    "full_year": "pass",
+    "365d_pnl": 425.2,
+    "365d_dd": 25.9,
+    "segs_green": "9/13",
+    "note": "1H过滤后14→365全绿；无过滤满年-257。中间仍有亏损段(-150~-120、-240~-210等)。"
+  },
+  "backtest": {
+    "14d": {"pnl": 77.1, "n": 7, "dd": 2.8, "win": 85.7},
+    "30d": {"pnl": 174.0, "n": 19, "dd": 5.8, "win": 73.7},
+    "60d": {"pnl": 285.2, "n": 40, "dd": 6.2, "win": 65.0},
+    "90d": {"pnl": 401.4, "n": 66, "dd": 6.2, "win": 63.6},
+    "120d": {"pnl": 536.1, "n": 86, "dd": 7.1, "win": 64.0},
+    "180d": {"pnl": 439.4, "n": 129, "dd": 13.4, "win": 57.4},
+    "270d": {"pnl": 300.2, "n": 193, "dd": 24.2, "win": 53.9},
+    "365d": {"pnl": 425.2, "n": 266, "dd": 25.9, "win": 53.4}
+  },
+  "compare": {
+    "v3_rr1.8": {"365d": 343.5, "dd": 36.9, "segs": "8/13", "note": "短中期更猛，满年回撤更大"},
+    "v3_rr2.2": {"365d": 440.6, "dd": 34.3, "segs": "8/13", "note": "满年利润略高，回撤更大"},
+    "no_filter": {"365d": -256.7, "dd": 65.1, "segs": "4/13", "note": "满年失败"}
+  },
+  "weak_segments": ["-150..-120", "-240..-210", "-390..-360"],
+  "detail": "runs/backtest_xau_orb_v3_1y.json"
+}

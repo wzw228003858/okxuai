@@ -1,0 +1,164 @@
+{
+  "name": "crush_refine_keys",
+  "live": false,
+  "base_strategy": "BJ01 crush_short_lose Top5 + skip_btc_up + disp>=8% + vol>=20m + abs 3~20%",
+  "lever": 2.0,
+  "baseline_180": {
+    "n": 113,
+    "skipped": 0,
+    "win": 63.72,
+    "pnl": 1872.29,
+    "dd": 31.69,
+    "ret_pct": 374.46,
+    "equity1": 2372.29
+  },
+  "new_keys": {
+    "best_overall": {
+      "name": "meme_light",
+      "extra": {
+        "max_meme_frac": 0.4,
+        "cool_after_loss": 0
+      },
+      "windows": {
+        "30d": {
+          "n": 22,
+          "skipped": 8,
+          "win": 63.64,
+          "pnl": 302.28,
+          "dd": 26.95,
+          "ret_pct": 60.46,
+          "equity1": 802.28
+        },
+        "60d": {
+          "n": 37,
+          "skipped": 23,
+          "win": 72.97,
+          "pnl": 706.95,
+          "dd": 19.7,
+          "ret_pct": 141.39,
+          "equity1": 1206.95
+        },
+        "90d": {
+          "n": 57,
+          "skipped": 33,
+          "win": 73.68,
+          "pnl": 1178.29,
+          "dd": 15.02,
+          "ret_pct": 235.66,
+          "equity1": 1678.29
+        },
+        "180d": {
+          "n": 70,
+          "skipped": 43,
+          "win": 71.43,
+          "pnl": 1682.82,
+          "dd": 17.79,
+          "ret_pct": 336.56,
+          "equity1": 2182.82
+        }
+      },
+      "segments": {
+        "green_segs": "3/3",
+        "seg_pnls": [
+          302.3,
+          404.7,
+          471.3
+        ]
+      },
+      "pnl_delta": -189.47,
+      "dd_delta": -13.9
+    },
+    "best_cut_dd": {
+      "name": "meme_light",
+      "extra": {
+        "max_meme_frac": 0.4,
+        "cool_after_loss": 0
+      },
+      "windows": {
+        "30d": {
+          "n": 22,
+          "skipped": 8,
+          "win": 63.64,
+          "pnl": 302.28,
+          "dd": 26.95,
+          "ret_pct": 60.46,
+          "equity1": 802.28
+        },
+        "60d": {
+          "n": 37,
+          "skipped": 23,
+          "win": 72.97,
+          "pnl": 706.95,
+          "dd": 19.7,
+          "ret_pct": 141.39,
+          "equity1": 1206.95
+        },
+        "90d": {
+          "n": 57,
+          "skipped": 33,
+          "win": 73.68,
+          "pnl": 1178.29,
+          "dd": 15.02,
+          "ret_pct": 235.66,
+          "equity1": 1678.29
+        },
+        "180d": {
+          "n": 70,
+          "skipped": 43,
+          "win": 71.43,
+          "pnl": 1682.82,
+          "dd": 17.79,
+          "ret_pct": 336.56,
+          "equity1": 2182.82
+        }
+      },
+      "segments": {
+        "green_segs": "3/3",
+        "seg_pnls": [
+          302.3,
+          404.7,
+          471.3
+        ]
+      },
+      "pnl_delta": -189.47,
+      "dd_delta": -13.9
+    },
+    "best_boost_pnl": null
+  },
+  "bucket_hints": {
+    "keep": [
+      {
+        "bucket": "6-10%",
+        "n": 44,
+        "avg": 19.1,
+        "win": 68.18,
+        "pnl": 840.53,
+        "dd": 17.37,
+        "ret_pct": 168.11,
+        "equity1": 1340.53
+      },
+      {
+        "bucket": "3-6%",
+        "n": 43,
+        "avg": 16.47,
+        "win": 58.14,
+        "pnl": 708.2,
+        "dd": 12.86,
+        "ret_pct": 141.64,
+        "equity1": 1208.2
+      },
+      {
+        "bucket": "10-15%",
+        "n": 22,
+        "avg": 14.64,
+        "win": 68.18,
+        "pnl": 322.11,
+        "dd": 23.39,
+        "ret_pct": 64.42,
+        "equity1": 822.11
+      }
+    ],
+    "kick": []
+  },
+  "detail": "D:\\okxuai\\runs\\refine_crush_edge.json"
+}

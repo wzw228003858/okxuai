@@ -1,0 +1,59 @@
+{
+  "name": "crush_h01_t3_d8_v20_a3-30_allowUp",
+  "gates": {
+    "kinds_allow": [
+      "crush_short_lose"
+    ],
+    "bj_hour_allow": [
+      0,
+      1
+    ],
+    "min_disp": 0.08,
+    "min_vol": 20000000.0,
+    "min_abs_ret": 0.03,
+    "max_abs_ret": 0.3,
+    "skip_btc_up": false
+  },
+  "top_n": 3,
+  "windows": {
+    "30d": {
+      "n": 30,
+      "win": 60.0,
+      "pnl": 40.35,
+      "dd": 53.29,
+      "equity1": 540.35
+    },
+    "60d": {
+      "n": 60,
+      "win": 65.0,
+      "pnl": 1262.2,
+      "dd": 36.61,
+      "equity1": 1762.2
+    },
+    "90d": {
+      "n": 90,
+      "win": 67.78,
+      "pnl": 2259.28,
+      "dd": 76.48,
+      "equity1": 2759.28
+    },
+    "180d": {
+      "n": 180,
+      "win": 70.56,
+      "pnl": 5538.1,
+      "dd": 20.87,
+      "equity1": 6038.1
+    }
+  },
+  "segments": {
+    "green_segs": "3/3",
+    "seg_pnls": [
+      40.35,
+      1221.85,
+      997.07
+    ]
+  },
+  "Δpnl": 3900.54,
+  "Δdd": -24.41,
+  "note": "best Δpnl>0 with green segs (dd<=55 if available)"
+}

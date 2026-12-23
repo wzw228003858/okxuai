@@ -1,0 +1,13 @@
+{
+  "description" : "Manage Grid bots (spot/contract/coin-margined) and DCA Martingale bots (Spot DCA 现货马丁 / Contract DCA 合约马丁) on OKX. Covers create, stop, amend, monitor P&L, TP/SL, margin/investment adjustment, and AI-recommended parameters. Requires API credentials. Not for regular orders (okx-cex-trade), market data (okx-cex-market), or account info (okx-cex-portfolio).",
+  "name" : "okx-cex-bot",
+  "signing" : {
+    "files" : {
+      "SKILL.md" : "sha256:b4da85d0ea97f3a5c01ff5ad970e4a43fa74eeb218db8ead3ae8e31b5a080cb2"
+    },
+    "public_key_id" : "okx-skill-signing-key-2026",
+    "signature" : "faW7EV7Rj6uuAhMoCGwJissYsvlxaD2kg/iReoG96w35Fr16Op9YmfMHJ9MZk9GGH4QTq/o0ks76619ppenbBg=="
+  },
+  "title" : "okx-cex-bot",
+  "version" : "1.4.1"
+}

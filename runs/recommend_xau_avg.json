@@ -1,0 +1,142 @@
+{
+  "name": "amplify_conclusion_500",
+  "equity0": 500,
+  "live": false,
+  "conclusion": {
+    "xau": "用伦敦ORB(宽止损+每日一单)可做到14/30/60/90多窗口不亏；放大慢于ETH。",
+    "eth": "soft-avg Maker仍是放大主力。",
+    "action": "要XAU稳健不亏→伦敦ORB；要放大盈利→ETH soft4.5。"
+  },
+  "eth_recommend": {
+    "inst_id": "ETH-USDT-SWAP",
+    "params": {
+      "soft_tp": 4.5,
+      "tp_pts": 5,
+      "add_pts": 10,
+      "sl_pts": 20,
+      "max_adds": 3,
+      "max_hold": 150,
+      "cool": 1,
+      "m1": "either",
+      "fee_assume": 0.0002,
+      "ctVal": 0.1,
+      "lever": 10
+    },
+    "backtest_500U": {
+      "14d": {
+        "pnl": 22.0,
+        "per_day": 20.1
+      },
+      "30d": {
+        "pnl": 71.5,
+        "per_day": 21.1
+      },
+      "60d": {
+        "pnl": 94.8,
+        "per_day": null
+      }
+    }
+  },
+  "eth_alt_soft35": {
+    "soft_tp": 3.5,
+    "max_hold": 180,
+    "backtest_500U": {
+      "14d": {
+        "pnl": 30.2
+      },
+      "30d": {
+        "pnl": 58.1
+      },
+      "60d": {
+        "pnl": 144.0
+      }
+    }
+  },
+  "xau_compromise": {
+    "inst_id": "XAU-USDT-SWAP",
+    "params": {
+      "soft_tp": 12,
+      "tp_pts": 15,
+      "add_pts": 15,
+      "sl_pts": 50,
+      "max_adds": 3,
+      "max_hold": 180,
+      "cool": 1,
+      "fee_assume": 0.0002,
+      "ctVal": 0.001
+    },
+    "backtest_500U": {
+      "14d": {
+        "pnl": 14.4,
+        "per_day": 10.6
+      },
+      "30d": {
+        "pnl": 9.1,
+        "per_day": 10.2
+      },
+      "60d": {
+        "pnl": -28.9,
+        "per_day": 10.7
+      }
+    }
+  },
+  "xau_native_orb": {
+    "strategy": "london_orb_once_per_day",
+    "params": {
+      "sl_pts": 22,
+      "rr": 1.8,
+      "max_hold": 360,
+      "cool": 45,
+      "trade_end_utc": 16,
+      "once_per_day": true,
+      "long_only": false,
+      "orb_utc": [
+        7,
+        8
+      ],
+      "risk_frac": 0.012,
+      "lever": 10,
+      "fee": 0.0002,
+      "ctVal": 0.001
+    },
+    "backtest": {
+      "14d": {
+        "n": 12,
+        "per_day": 0.86,
+        "win": 66.67,
+        "pnl": 23.76,
+        "dd": 2.23,
+        "ret_pct": 4.75,
+        "equity1": 523.76
+      },
+      "30d": {
+        "n": 26,
+        "per_day": 0.87,
+        "win": 53.85,
+        "pnl": 27.65,
+        "dd": 5.96,
+        "ret_pct": 5.53,
+        "equity1": 527.65
+      },
+      "60d": {
+        "n": 54,
+        "per_day": 0.9,
+        "win": 46.3,
+        "pnl": 51.63,
+        "dd": 5.97,
+        "ret_pct": 10.33,
+        "equity1": 551.63
+      },
+      "90d": {
+        "n": 83,
+        "per_day": 0.92,
+        "win": 45.78,
+        "pnl": 49.18,
+        "dd": 5.97,
+        "ret_pct": 9.84,
+        "equity1": 549.18
+      }
+    },
+    "note": "Found robust multi-window green XAU strategy (unlike soft-avg)."
+  }
+}

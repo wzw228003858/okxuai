@@ -1,0 +1,223 @@
+{
+  "top3": [
+    {
+      "rank": 1,
+      "name": "F_both_hours_abs30_allowUp",
+      "gates": {
+        "kinds_allow": [
+          "crush_short_lose"
+        ],
+        "bj_hour_allow": [
+          0,
+          1
+        ],
+        "min_disp": 0.08,
+        "min_vol": 20000000.0,
+        "min_abs_ret": 0.03,
+        "max_abs_ret": 0.3,
+        "skip_btc_up": false
+      },
+      "top_n": 3,
+      "90d": {
+        "n": 90,
+        "win": 65.56,
+        "pnl": 4766.01,
+        "dd": 12.5,
+        "ret_pct": 953.2,
+        "equity1": 5266.01,
+        "min_eq": 500.0,
+        "blew": false,
+        "blew_day": null,
+        "blew_idx": null,
+        "peak": 5878.15
+      },
+      "180d": {
+        "n": 180,
+        "win": 63.89,
+        "pnl": 6641.19,
+        "dd": 58.36,
+        "ret_pct": 1328.24,
+        "equity1": 7141.19,
+        "min_eq": 500.0,
+        "blew": false,
+        "blew_day": null,
+        "blew_idx": null,
+        "peak": 7753.34
+      },
+      "365d": {
+        "n": 59,
+        "win": 54.24,
+        "pnl": -500.0,
+        "dd": 98.96,
+        "ret_pct": -100.0,
+        "equity1": 0.0,
+        "min_eq": -74.6,
+        "blew": true,
+        "blew_day": "2025-10-02",
+        "blew_idx": 58,
+        "peak": 1085.25
+      },
+      "date_range": {
+        "first": "2025-07-06",
+        "last": "2026-08-08",
+        "n": 296
+      },
+      "segments_60d": {
+        "green_segs": "3/4",
+        "seg_pnls": [
+          2757.7,
+          -500.0,
+          1479.9,
+          716.2
+        ],
+        "blew_segs": 1
+      }
+    },
+    {
+      "rank": 2,
+      "name": "H_top3_disp5_abs30_allowUp",
+      "gates": {
+        "kinds_allow": [
+          "crush_short_lose"
+        ],
+        "bj_hour_allow": [
+          1
+        ],
+        "min_disp": 0.05,
+        "min_vol": 20000000.0,
+        "min_abs_ret": 0.03,
+        "max_abs_ret": 0.3,
+        "skip_btc_up": false
+      },
+      "top_n": 3,
+      "90d": {
+        "n": 90,
+        "win": 75.56,
+        "pnl": 3145.61,
+        "dd": 21.29,
+        "ret_pct": 629.12,
+        "equity1": 3645.61,
+        "min_eq": 500.0,
+        "blew": false,
+        "blew_day": null,
+        "blew_idx": null,
+        "peak": 3924.59
+      },
+      "180d": {
+        "n": 180,
+        "win": 67.22,
+        "pnl": 3675.57,
+        "dd": 50.12,
+        "ret_pct": 735.11,
+        "equity1": 4175.57,
+        "min_eq": 369.28,
+        "blew": false,
+        "blew_day": null,
+        "blew_idx": null,
+        "peak": 4454.55
+      },
+      "365d": {
+        "n": 61,
+        "win": 52.46,
+        "pnl": -500.0,
+        "dd": 98.94,
+        "ret_pct": -100.0,
+        "equity1": 0.0,
+        "min_eq": -4.16,
+        "blew": true,
+        "blew_day": "2025-10-07",
+        "blew_idx": 60,
+        "peak": 760.03
+      },
+      "date_range": {
+        "first": "2025-07-06",
+        "last": "2026-08-05",
+        "n": 274
+      },
+      "segments_60d": {
+        "green_segs": "2/4",
+        "seg_pnls": [
+          1967.4,
+          -500.0,
+          1298.5,
+          -500.0
+        ],
+        "blew_segs": 2
+      }
+    },
+    {
+      "rank": 3,
+      "name": "D_top3_abs30_allowUp",
+      "gates": {
+        "kinds_allow": [
+          "crush_short_lose"
+        ],
+        "bj_hour_allow": [
+          1
+        ],
+        "min_disp": 0.08,
+        "min_vol": 20000000.0,
+        "min_abs_ret": 0.03,
+        "max_abs_ret": 0.3,
+        "skip_btc_up": false
+      },
+      "top_n": 3,
+      "90d": {
+        "n": 90,
+        "win": 75.56,
+        "pnl": 3145.61,
+        "dd": 21.29,
+        "ret_pct": 629.12,
+        "equity1": 3645.61,
+        "min_eq": 500.0,
+        "blew": false,
+        "blew_day": null,
+        "blew_idx": null,
+        "peak": 3924.59
+      },
+      "180d": {
+        "n": 180,
+        "win": 67.78,
+        "pnl": 3577.29,
+        "dd": 55.59,
+        "ret_pct": 715.46,
+        "equity1": 4077.29,
+        "min_eq": 291.57,
+        "blew": false,
+        "blew_day": null,
+        "blew_idx": null,
+        "peak": 4356.27
+      },
+      "365d": {
+        "n": 54,
+        "win": 51.85,
+        "pnl": -500.0,
+        "dd": 96.8,
+        "ret_pct": -100.0,
+        "equity1": 0.0,
+        "min_eq": -14.4,
+        "blew": true,
+        "blew_day": "2025-10-02",
+        "blew_idx": 53,
+        "peak": 760.03
+      },
+      "date_range": {
+        "first": "2025-07-06",
+        "last": "2026-08-05",
+        "n": 264
+      },
+      "segments_60d": {
+        "green_segs": "2/4",
+        "seg_pnls": [
+          1967.4,
+          -500.0,
+          1200.2,
+          -500.0
+        ],
+        "blew_segs": 2
+      }
+    }
+  ],
+  "verdict_365d": "ALL_TOP3_BLEW",
+  "summary": "Recent 180d strong; full ~1y path from older sample start blows all 3 at 2x/500U."
+}

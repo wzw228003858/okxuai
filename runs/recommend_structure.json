@@ -1,0 +1,128 @@
+{
+  "params": {
+    "strategy": "structure_per_kind",
+    "overlay_enabled": false,
+    "use_15m_assist": true,
+    "break_confirm_bars": 1,
+    "poll_sec": 20.0,
+    "lever": 20.0,
+    "max_margin_usdt": 300.0,
+    "attach_sl": true,
+    "tight_max": 22.0,
+    "mid_max": 35.0,
+    "dense_wide": {
+      "max_lots": 0,
+      "step": 3.0,
+      "take_profit": 16.0,
+      "edge_frac": 0.25,
+      "trade_soft_dense": false
+    },
+    "dense_mid": {
+      "max_lots": 0,
+      "step": 1.0,
+      "take_profit": 10.0,
+      "edge_frac": 0.3,
+      "trade_soft_dense": false
+    },
+    "dense_tight": {
+      "max_lots": 0,
+      "step": 1.0,
+      "take_profit": 5.0,
+      "edge_frac": 0.2,
+      "trade_soft_dense": false
+    },
+    "channel_up": {
+      "max_lots": 2,
+      "edge_frac": 0.25,
+      "tp_frac": 0.7,
+      "take_profit": 14.0,
+      "trade_soft_dense": false
+    },
+    "channel_down": {
+      "max_lots": 0,
+      "edge_frac": 0.22,
+      "tp_frac": 0.55,
+      "take_profit": 10.0,
+      "trade_soft_dense": false
+    }
+  },
+  "note": "分型差异化已落地。近900根1H分账选参：仅启用 channel_up（回踩+加仓）；wide/mid/tight/channel_down 暂 max_lots=0。相对统一密单 baseline 收益由约-79%→+7%、dd约4.7%。规则模块仍在，恢复某档只需改 recommend 的 max_lots。",
+  "backtest": {
+    "ret_pct": 7.0,
+    "max_dd_pct": 4.65,
+    "score": 1.505,
+    "trades": 10,
+    "win_rate": 0.8,
+    "by_kind": {
+      "dense_wide": {
+        "pnl": 0.0,
+        "trades": 0,
+        "bars_active": 450,
+        "orders_posted": 0
+      },
+      "dense_mid": {
+        "pnl": 0.0,
+        "trades": 0,
+        "bars_active": 144,
+        "orders_posted": 0
+      },
+      "channel_up": {
+        "pnl": 27.0,
+        "trades": 10,
+        "bars_active": 49,
+        "orders_posted": 54
+      },
+      "channel_down": {
+        "pnl": 0.0,
+        "trades": 0,
+        "bars_active": 29,
+        "orders_posted": 29
+      },
+      "dense_tight": {
+        "pnl": 0.0,
+        "trades": 0,
+        "bars_active": 53,
+        "orders_posted": 0
+      }
+    }
+  },
+  "baseline_backtest": {
+    "ret_pct": -78.85,
+    "max_dd_pct": 81.98,
+    "score": -0.962,
+    "trades": 97,
+    "win_rate": 0.639,
+    "by_kind": {
+      "dense_wide": {
+        "pnl": -119.01,
+        "trades": 53,
+        "bars_active": 450,
+        "orders_posted": 1710
+      },
+      "dense_mid": {
+        "pnl": -39.47,
+        "trades": 26,
+        "bars_active": 144,
+        "orders_posted": 2122
+      },
+      "channel_up": {
+        "pnl": 16.7,
+        "trades": 8,
+        "bars_active": 49,
+        "orders_posted": 49
+      },
+      "channel_down": {
+        "pnl": -48.68,
+        "trades": 4,
+        "bars_active": 29,
+        "orders_posted": 29
+      },
+      "dense_tight": {
+        "pnl": 2.31,
+        "trades": 6,
+        "bars_active": 53,
+        "orders_posted": 140
+      }
+    }
+  }
+}

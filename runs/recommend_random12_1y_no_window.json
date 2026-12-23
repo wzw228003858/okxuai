@@ -1,0 +1,18 @@
+{
+  "name": "random12_1y_no_8min_window",
+  "live": false,
+  "not_12_slots": true,
+  "summary": {
+    "n": 12,
+    "pos": 12,
+    "blew": 0,
+    "med_pnl": 1995757.0,
+    "mean_pnl": 2628916.4,
+    "min_pnl": 12055.9,
+    "max_pnl": 9458849.8,
+    "med_dd": 78.2,
+    "max_dd": 91.3,
+    "min_dd": 62.3
+  },
+  "detail": "D:\\okxuai\\runs\\bt_flows\\random12_1y_no_window.json"
+}

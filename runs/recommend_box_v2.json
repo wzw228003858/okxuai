@@ -1,0 +1,25 @@
+{
+  "params": {
+    "detector": "v2",
+    "v2_level_tol": 8.0,
+    "v2_min_tests": 3,
+    "v2_max_er": 0.4,
+    "v2_require_reject": true,
+    "v2_min_reject": 1,
+    "v2_min_edge_buf": 0.18,
+    "step": 1.0,
+    "take_profit": 10.0,
+    "edge_frac": 0.35,
+    "min_box_width": 20.0,
+    "lever": 20.0,
+    "max_lots": 5,
+    "max_width_pct": 2.5,
+    "max_width": 50.0
+  },
+  "dense_1y": {
+    "ret_pct": 261.28,
+    "max_dd_pct": 12.29,
+    "score": 21.253,
+    "plan": "B+v2.1"
+  }
+}

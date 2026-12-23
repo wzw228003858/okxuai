@@ -1,0 +1,17 @@
+{
+  "params": {
+    "lookback": 24,
+    "max_width_pct": 3.0,
+    "entry_zone": 0.25,
+    "exit_zone": 0.25,
+    "lever": 2.0,
+    "max_atr_ratio": 0.95
+  },
+  "avg_ret_pct": 403.15461994122614,
+  "avg_max_dd_pct": 6.412815930997757,
+  "avg_score": 59.16464268645794,
+  "min_ret_pct": 67.06305634827447,
+  "avg_boxes": 77.25,
+  "windows": 4,
+  "note": "preferred_deploy_2x_or_best_available"
+}

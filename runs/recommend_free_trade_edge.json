@@ -1,0 +1,88 @@
+{
+  "name": "free_trade_mine_edge",
+  "live": false,
+  "question": "随意开单，保留赚钱共性、踢出亏钱共性后重测",
+  "keep_commons": [
+    "做空侧（sell）期望为正；做多侧整体为负",
+    "crush_short_lose（做空跌幅榜）最强",
+    "ls_hedge（多涨空跌）次之但仍为正",
+    "榜内分化≥8%、标的昨日波动不要太小（≥3%）"
+  ],
+  "kick_commons": [
+    "bounce_long_lose（跌幅榜抄底）大亏",
+    "mom_long_gain（追涨）为负",
+    "fade_short_gain 弱/不稳",
+    "BTC大涨日（>1%）整体拖后腿",
+    "分化过小（<8%）",
+    "Top1 单币硬刚（方差过大）"
+  ],
+  "best_clean": {
+    "name": "A_crush_bj1_disp_vol",
+    "lever": 2.0,
+    "gates": {
+      "kinds_allow": [
+        "crush_short_lose"
+      ],
+      "bj_hour_allow": [
+        1
+      ],
+      "min_disp": 0.08,
+      "min_vol": 20000000.0,
+      "max_abs_ret": 0.2,
+      "min_abs_ret": 0.03,
+      "skip_btc_up": true
+    },
+    "top_n": 5,
+    "windows": {
+      "30d": {
+        "n": 30,
+        "win": 66.67,
+        "pnl": 367.51,
+        "dd": 25.44,
+        "equity1": 867.51
+      },
+      "60d": {
+        "n": 60,
+        "win": 65.0,
+        "pnl": 820.11,
+        "dd": 18.32,
+        "equity1": 1320.11
+      },
+      "90d": {
+        "n": 90,
+        "win": 65.56,
+        "pnl": 1357.66,
+        "dd": 35.27,
+        "equity1": 1857.66
+      },
+      "180d": {
+        "n": 113,
+        "win": 63.72,
+        "pnl": 1872.29,
+        "dd": 31.69,
+        "equity1": 2372.29
+      }
+    },
+    "segments": {
+      "green_segs": "3/3",
+      "seg_pnls": [
+        367.51,
+        452.61,
+        537.55
+      ]
+    },
+    "green_long": true,
+    "n": 113
+  },
+  "verdict": "found_filtered_edge",
+  "rule_zh": {
+    "when": "北京时间01:00打榜",
+    "what": "只做空昨日跌幅榜 Top3~5（过成交额门）",
+    "filters": "跳过BTC涨>1%；榜内分化≥8%；币24h量≥2000万U；昨日跌幅不要>20%",
+    "avoid": "不抄底、不追涨"
+  },
+  "detail": [
+    "D:\\okxuai\\runs\\retest_free_edge_clean.json",
+    "D:\\okxuai\\runs\\mine_free_board_trades.json"
+  ]
+}

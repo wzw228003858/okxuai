@@ -1,0 +1,67 @@
+{
+  "name": "F_short_rank6_noTP_trail_a2g05",
+  "chosen": true,
+  "live": false,
+  "bt_champion": true,
+  "objective": "equity_end",
+  "window_select": "until_2025-10-31_precise1m_compound",
+  "vs_base": {
+    "base": "rc_tp3_sl10_reclaim_dslcap1_rank24",
+    "base_eq": 225.9,
+    "champ_eq": 1503.64,
+    "delta_eq": 1277.74
+  },
+  "ranking_note": "trailmax grid #1; both_a2g05 #2 (eq 1195) — short-only trail beat dual book on this window",
+  "stack": {
+    "side": "short_only",
+    "day_flow_mode": "off",
+    "max_slots": 8,
+    "board_rank_h": 6,
+    "tp": 0.0,
+    "sl": 0.10,
+    "trail_arm": 0.02,
+    "trail_gap": 0.005,
+    "trail_sl_init": 0.0,
+    "trail_cool_h": 4.0,
+    "daily_sl_cap": 1,
+    "major_reclaim_day_open": true,
+    "flat_short_on_major_up": true,
+    "major_up_sticky_day": true,
+    "skip_major_up": 0.015,
+    "skip_major_mode": "btc",
+    "major_up_ref": "day_open",
+    "max_hold_h": 18,
+    "flat_all_bj_open": true,
+    "allow_mid_refill": true,
+    "entry_block_last_sec": 480,
+    "sl_cool_h": 1.0,
+    "consec_sl_cap": 3,
+    "consec_sl_cool_h": 12.0,
+    "consec_sl_flat": true,
+    "daily_loss_frac": 0.17,
+    "daily_loss_cross_day": false,
+    "board_displace_filter": true,
+    "min_list_age_days": 30.0,
+    "lever": 5.0,
+    "sizing": "equity*0.95/max_slots compound"
+  },
+  "exit_rule": "No fixed TP. Hard SL 10% until peak_ret>=2%; then trail floor=max(0, peak-0.5%). Exit on trail touch / SL / maxhold 18h / BJ open flat. Same-inst trail cool 4h.",
+  "live_gap": "Board-crush live still places fixed TP/SL OCO — trailing amend not wired. Do not flip recommend_F_sl10.json live=true until live trail (cancel/amend SL to floor) is implemented and last1y confirm finishes.",
+  "bt_trail_fix": "2026-09-16: fixed hour-batched peak_ret — trail now ratchets on 1m walk inside first_touch (same-hour arm→giveback). Prior trailmax eq numbers (1504 / ~8k last1y mtm) are INVALID until rerun F_sl10_trailmax_rerun_precise1m_eq500_last1y finishes.",
+  "live": false,
+  "live_blockers": [
+    "Await post-fix last1y rerun",
+    "Live board-crush has no trail amend (fixed TP/SL OCO only) — need BOARD_TP=0 + amend SL to floor when peak>=arm"
+  ],
+  "source": {
+    "opt": "scripts/_bt_F_sl10_opt_trailmax_until.py",
+    "label": "s_a2g05",
+    "result_txt": "runs/bt_flows/F_sl10_opt_trailmax_precise1m_eq500_until20251031.txt",
+    "result_json": "runs/bt_flows/F_sl10_opt_trailmax_precise1m_eq500_until20251031.json"
+  },
+  "runners_up": [
+    {"label": "both_a2g05", "eq": 1195.0, "note": "opportunistic dual L/S same trail"},
+    {"label": "bothh_a2g05", "eq": 1055.0, "note": "hour-biased dual"},
+    {"label": "s_a3g05", "eq": 943.1, "note": "arm 3% gap 0.5% short-only"}
+  ]
+}

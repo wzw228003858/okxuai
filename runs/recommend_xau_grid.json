@@ -1,0 +1,25 @@
+{
+  "params": {
+    "strategy": "xau_dense_grid_light_martingale",
+    "inst_id": "XAU-USDT-SWAP",
+    "lever": 10.0,
+    "grid_num_side": 10,
+    "lookback": 48,
+    "band_atr_mult": 1.2,
+    "band_pct": 0.004,
+    "breakout_atr_mult": 1.8,
+    "take_profit": 3.0,
+    "maker_fee": 0.0002,
+    "martingale_mult": 1.4,
+    "max_layers": 4,
+    "risk_frac": 0.012,
+    "margin_cap_frac": 0.40,
+    "daily_loss_frac": 0.04,
+    "cooldown_sec": 180,
+    "poll_sec": 15.0,
+    "reanchor_sec": 300,
+    "max_pending": 40,
+    "seed_equity": 242.0
+  },
+  "note": "超短线密集网格+轻马丁。杠杆10x；马丁≤1.4x且最多4层；日亏4%熔断；冲出带宽停加仓；TP至少盖住往返maker费；冷却180s防同价绞肉。"
+}

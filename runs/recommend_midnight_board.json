@@ -1,0 +1,42 @@
+{
+  "name": "midnight_board_rank",
+  "live": false,
+  "equity0": 500.0,
+  "lever": 2.0,
+  "fee_one_way": 0.0005,
+  "question": "每天打榜（涨/跌幅榜）有无稳定盈利？热度/成交量太小不考虑。",
+  "verdict": "edge_exists_but_not_stable",
+  "volume_filters": {
+    "universe_min_avg_90d_quote_usdt": 5000000,
+    "board_min_prior_day_quote_usdt": 8000000,
+    "note": "两道门：①进池要近90日均成交额≥500万U；②进涨跌榜要「排名日(昨日)」成交额≥800万U，太小直接剔除",
+    "effect": "池子约30个→每日可打榜约15个（raw≈22，被当日量能再砍掉约1/3）"
+  },
+  "method": "OKX USDT-SWAP 日线；昨日涨跌幅排名（仅过热度门的币）；次日开盘进、收盘出；固定500U/2x。",
+  "after_volume_gate": {
+    "green_all_30_60_180_365": 4,
+    "green_all_and_365dd_lt_35": 0,
+    "best_paper": {
+      "kind": "fade_short_gain",
+      "rule": "做空昨日涨幅榜 Top3（已过成交额门），收到收盘",
+      "top_n": 3,
+      "365d_pnl": 2684.25,
+      "365d_dd": 36.84,
+      "60d_pnl": 707.65,
+      "caveat": "纸面多窗口绿，但满年回撤仍≈37%，不算稳定"
+    },
+    "high_pnl_unstable": {
+      "kind": "crush_short_lose",
+      "top_n": 1,
+      "365d_pnl": 4712.91,
+      "365d_dd": 75.95,
+      "note": "分数高但回撤过大，不推荐"
+    }
+  },
+  "recommendation": {
+    "stable_profit": false,
+    "volume_answered": "已计入；过小成交额不会进榜",
+    "prefer_instead": "要稳定仍看 XAU box-dense / London ORB"
+  },
+  "detail": "runs/backtest_midnight_board.json"
+}

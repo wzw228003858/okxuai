@@ -1,0 +1,62 @@
+{
+  "name": "F_12slot_no_entry_window",
+  "live": false,
+  "change_vs_live": [
+    "取消整点后仅8分钟可开仓 → 每小时只要有空位就可开",
+    "max_slots 6 → 12（单仓保证金 ≈ 权益*0.95/12）"
+  ],
+  "keep": [
+    "TP3%",
+    "SL10%",
+    "Top3→gate",
+    "cool≥40%",
+    "deny",
+    "lever5",
+    "maxhold24h"
+  ],
+  "backtest_1y": {
+    "equity0": 500.0,
+    "equity_end": 137459.93,
+    "pnl": 136959.93,
+    "ret_pct": 27391.99,
+    "dd": 37.71,
+    "min_eq": 465.93,
+    "blew": false,
+    "blew_day": null,
+    "n_enter": 3355,
+    "n_exit": 3352,
+    "n_tp": 2551,
+    "n_sl": 511,
+    "n_maxhold": 288,
+    "n_skip_cool": 904,
+    "win_exit_pct": 77.4,
+    "max_slots": 12,
+    "tp": 0.03,
+    "sl": 0.1,
+    "max_hold_h": 24,
+    "range": "2025-08-10->2026-08-10"
+  },
+  "compare_6slot_1y": {
+    "equity0": 500.0,
+    "equity_end": 7444997.98,
+    "pnl": 7444497.98,
+    "ret_pct": 1488899.6,
+    "dd": 64.83,
+    "min_eq": 432.11,
+    "blew": false,
+    "blew_day": null,
+    "n_enter": 3332,
+    "n_exit": 3329,
+    "n_tp": 2537,
+    "n_sl": 510,
+    "n_maxhold": 280,
+    "n_skip_cool": 910,
+    "win_exit_pct": 77.6,
+    "max_slots": 6,
+    "tp": 0.03,
+    "sl": 0.1,
+    "max_hold_h": 24,
+    "range": "2025-08-10->2026-08-10"
+  },
+  "detail": "D:\\okxuai\\runs\\bt_flows\\live_12slot_no_window.json"
+}

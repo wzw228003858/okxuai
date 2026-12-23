@@ -1,0 +1,25 @@
+{
+  "params": {
+    "detector": "mtf",
+    "mtf_htf_level_tol": 16.0,
+    "mtf_htf_min_tests": 2,
+    "mtf_htf_max_er": 0.55,
+    "mtf_htf_max_width_pct": 2.5,
+    "mtf_htf_max_width": 90.0,
+    "mtf_ltf_refine": false,
+    "mtf_edge_frac": 0.25,
+    "take_profit": 10.0,
+    "step": 1.0,
+    "lever": 20.0,
+    "max_lots": 5,
+    "min_box_width": 20.0,
+    "edge_frac": 0.25
+  },
+  "dense_1y": {
+    "ret_pct": 217.1,
+    "max_dd_pct": 16.3,
+    "score": 13.31,
+    "med_after": 13,
+    "note": "prediction-focused: longer boxes, higher win-rate; risk-adjusted below v2.1+lots3"
+  }
+}

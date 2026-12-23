@@ -1,0 +1,59 @@
+{
+  "params": {
+    "strategy": "dense_trend_overlay",
+    "trend_scale": 0.5,
+    "min_slope": 0.01,
+    "trend_entry_frac": 0.25,
+    "trend_tp_frac": 0.55,
+    "take_profit": 10,
+    "edge_frac": 0.35,
+    "max_dense_lots": 3,
+    "sma_n": 48,
+    "lever": 20,
+    "margin": 300,
+    "v2_level_tol": 8,
+    "v2_min_tests": 2,
+    "v2_max_er": 0.4,
+    "v2_min_edge_buf": 0.18,
+    "min_box_width": 15.0
+  },
+  "backtest_1y": {
+    "ret_pct": 363.78,
+    "max_dd_pct": 11.32,
+    "score": 32.14,
+    "trades": 631,
+    "win_rate": 0.72,
+    "tp_hits": 367,
+    "sl_hits": 264,
+    "equity1": 1391.33,
+    "dense_trades": 601,
+    "trend_trades": 30
+  },
+  "dense_baseline_1y": {
+    "ret_pct": 357.16,
+    "max_dd_pct": 11.83,
+    "score": 30.19,
+    "trades": 601,
+    "win_rate": 0.72,
+    "tp_hits": 347,
+    "sl_hits": 254,
+    "equity1": 1371.47
+  },
+  "asia_orb_best_1y": {
+    "tp_r": 2.0,
+    "sl_at": "mid",
+    "min_range": 12.0,
+    "max_range": 40.0,
+    "risk_frac": 0.005,
+    "ret_pct": -5.28,
+    "max_dd_pct": 10.07,
+    "score": -0.52,
+    "trades": 119,
+    "win_rate": 0.47,
+    "tp_hits": 54,
+    "sl_hits": 65,
+    "equity1": 284.17,
+    "traded_sessions": 119
+  },
+  "note": "Primary: dense+trend overlay. min_box_width=15, v2_min_tests=2 to catch short flat ranges (e.g. post-spike chop)."
+}

@@ -1,0 +1,35 @@
+{
+  "name": "friend_xau_daily_5pct",
+  "live": false,
+  "understood": {
+    "asset": "黄金（期货/永续，我们用 XAU-USDT-SWAP 代理）",
+    "style": "一直开单平单，单笔有亏有赢",
+    "metric": "每天综合（日终权益）约 +5%",
+    "streak": "约两个月里几乎只有1天亏"
+  },
+  "search_jun1": {
+    "equity0": 4500,
+    "method": "XAU 高频 soft/补仓，约352组，按日历日权益收益评分",
+    "friend_like": 0,
+    "near": 0,
+    "typical_best": {
+      "green_rate": "~26–34%",
+      "avg_day_ret": "多为负（约 -0.5% ~ -2%）",
+      "per_day_trades": "16–19",
+      "note": "能做出「频繁开平、有亏有赢」，但日终综合远不是几乎每天+5%"
+    }
+  },
+  "contrast": {
+    "xau_dna_orb": "低频一天一笔：有单日绿约67%，激进仓位日均可摸到数%，但红盘仍很多，且不是「一直开平」",
+    "xau_hf_soft": "风格更像朋友，但6月以来样本日终大多亏"
+  },
+  "verdict": "按「黄金 + 高频开平 + 日终综合~5% + 几乎全日绿」仍找不到可复现自动规则。Maker 黄金高频手续费相对点差很吃边，这是硬障碍。",
+  "if_friend_uses": [
+    "国内黄金期货（与 OKX XAU 永续费率/点差/时段不同）",
+    "更低费率或返佣后的高频刷单",
+    "未公开参数/另类信号",
+    "日收益统计口径仍可能含展示优化"
+  ],
+  "need_to_clone": "成交明细（时间、方向、价格、盈亏）或策略参数",
+  "detail": "runs/search_friend_xau_daily.json"
+}

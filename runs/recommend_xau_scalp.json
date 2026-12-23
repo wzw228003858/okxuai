@@ -1,0 +1,28 @@
+{
+  "params": {
+    "strategy": "xau_directional_scalp",
+    "inst_id": "XAU-USDT-SWAP",
+    "lever": 10.0,
+    "bar": "1m",
+    "ema_fast": 8,
+    "ema_slow": 21,
+    "pullback_atr_frac": 0.28,
+    "take_profit": 5.5,
+    "sl_atr_mult": 0.40,
+    "maker_fee": 0.0002,
+    "trade_fee": 0.0005,
+    "slip_pad": 1.2,
+    "risk_frac": 0.004,
+    "margin_cap_frac": 0.15,
+    "daily_loss_frac": 0.04,
+    "max_trades_day": 16,
+    "min_trades_target": 8,
+    "cooldown_sec": 1500,
+    "poll_sec": 15.0,
+    "seed_equity": 242.0,
+    "pullback_only": true,
+    "min_strength": 0.85,
+    "max_hold_sec": 600
+  },
+  "note": "费后正期望改造：TP地板按taker；够费可fee_lock提前走；SL贴近费锁避免小赚大亏；strength≥0.85少开；冷却25分钟。回测见 backtest_xau_scalp.json。不开实盘除非明确指令。"
+}

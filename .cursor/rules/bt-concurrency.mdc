@@ -1,0 +1,25 @@
+---
+description: OKXUAI 回测并发：要快，但不打满机器
+alwaysApply: true
+---
+
+# 回测：并发与系统性能
+
+长扫（SL / 冷却时长 / deny / 多窗口等）**默认用多进程并发**，同时给本机留余量。
+
+## 必须
+
+- CPU 密集回测用 `ProcessPoolExecutor`（或等价多进程），不要用线程硬扛 GIL
+- 每 worker **初始化时加载一次** panel/maps，不要每个 job 重复读盘、也不要把超大 maps 每个任务 pickle 一遍
+- `workers` **默认 4**（`BT_WORKERS=4`）；可用环境变量覆盖，上限仍约 `min(16, cpu_count - 2)`；**不要**默认 6 或打满 `cpu_count`
+- 机器吃紧（内存飙高、盘狂转、UI 卡死）时立刻降 workers 或改成分批，而不是硬撑
+- 开跑长扫时：未显式指定则设 `BT_WORKERS=4`，不要再开 6
+
+## 禁止
+
+- 为抢时间无脑开几十个进程，导致换页/OOM
+- 每个子进程各自再扫一遍全市场 1m（除非用户明确要求且已限币种）
+
+## 输出
+
+启动长扫时打一行：`jobs=N workers=W`；若中途降并发，说明原因。

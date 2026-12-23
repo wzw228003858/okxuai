@@ -1,0 +1,40 @@
+{
+  "name": "friend_5pct_daily_search",
+  "live": false,
+  "equity0": 4500,
+  "period": "2026-06-01 → cache end (~67d)",
+  "claim": {
+    "text": "每天约+5%，中途仅1天亏200U，其余全盈利",
+    "implied": "若按复利，本金会到十万U量级；绿盘率需≈98%+"
+  },
+  "verdict": "未找到可回测、规则化、能复现该曲线的策略",
+  "closest_in_repo": {
+    "signal": "XAU DNA ORB（一天一笔）把仓位加到很激进",
+    "risk_frac": 0.10,
+    "lever": 20,
+    "margin_cap": 0.9,
+    "since_jun1": {
+      "avg_day_ret_on_trade_days": 4.22,
+      "green_rate_on_trade_days": 66.7,
+      "red_days": 15,
+      "worst_day_pnl": -2718,
+      "total_pnl": 20024
+    },
+    "gap": "日均收益可摸到~4%，但红盘约1/3天，单日可亏两千U+，完全不像「只亏一天200U」"
+  },
+  "recommended_if_want_real_edge": {
+    "name": "xau_dna_balanced_4500",
+    "risk_frac": 0.04,
+    "lever": 10,
+    "margin_cap": 0.65,
+    "since_jun1_approx": {"pnl": 4219, "green_rate": 66.7, "avg_day_ret": 1.53, "worst_day": -326},
+    "note": "更接近可执行的稳定方案，不是朋友那种曲线"
+  },
+  "ask_friend": [
+    "5%是账户权益日收益，还是单笔/跟单展示？",
+    "是否每天都有成交，还是只算有单的日子？",
+    "本金4500是否中途有入金/出金？",
+    "标的与玩法（合约/现货/套利/跟单/人工）？"
+  ],
+  "detail": "runs/probe_friend_5pct_daily.json"
+}

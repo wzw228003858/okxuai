@@ -1,0 +1,140 @@
+{
+  "verdict": "Primary blow driver = intra-day adverse spikes (MAE) against shorts; hold-to-next-board secondary. SL clips spikes.",
+  "diagnosis_class": {
+    "vol_spike_mae_ge8pct": {
+      "n": 70,
+      "pnl_sum": -5964.4
+    },
+    "hold_decay_mae_lt5_eod_bad": {
+      "n": 6,
+      "pnl_sum": -142.8
+    },
+    "mixed": {
+      "n": 26,
+      "pnl_sum": -492.1
+    }
+  },
+  "top3_with_sl": [
+    {
+      "name": "H_top3_disp5_abs30_allowUp",
+      "sl": 0.03,
+      "180d": {
+        "n": 180,
+        "win": 43.33,
+        "pnl": 1341.55,
+        "dd": 49.14,
+        "equity1": 1841.55,
+        "min_eq": 500.0,
+        "blew": false,
+        "blew_day": null,
+        "peak": 1903.55
+      },
+      "365d": {
+        "n": 274,
+        "win": 40.15,
+        "pnl": 1508.7,
+        "dd": 98.1,
+        "equity1": 2008.7,
+        "min_eq": 11.08,
+        "blew": false,
+        "blew_day": null,
+        "peak": 2070.7
+      },
+      "gates": {
+        "kinds_allow": [
+          "crush_short_lose"
+        ],
+        "bj_hour_allow": [
+          1
+        ],
+        "min_disp": 0.05,
+        "min_vol": 20000000.0,
+        "min_abs_ret": 0.03,
+        "max_abs_ret": 0.3,
+        "skip_btc_up": false
+      },
+      "top_n": 3
+    },
+    {
+      "name": "D_top3_abs30_allowUp",
+      "sl": 0.03,
+      "180d": {
+        "n": 180,
+        "win": 42.78,
+        "pnl": 1220.03,
+        "dd": 54.43,
+        "equity1": 1720.03,
+        "min_eq": 407.0,
+        "blew": false,
+        "blew_day": null,
+        "peak": 1782.03
+      },
+      "365d": {
+        "n": 264,
+        "win": 40.53,
+        "pnl": 1357.38,
+        "dd": 92.23,
+        "equity1": 1857.38,
+        "min_eq": 45.32,
+        "blew": false,
+        "blew_day": null,
+        "peak": 1919.38
+      },
+      "gates": {
+        "kinds_allow": [
+          "crush_short_lose"
+        ],
+        "bj_hour_allow": [
+          1
+        ],
+        "min_disp": 0.08,
+        "min_vol": 20000000.0,
+        "min_abs_ret": 0.03,
+        "max_abs_ret": 0.3,
+        "skip_btc_up": false
+      },
+      "top_n": 3
+    },
+    {
+      "name": "F_both_hours_abs30_allowUp",
+      "sl": 0.1,
+      "180d": {
+        "n": 180,
+        "win": 58.89,
+        "pnl": 5955.69,
+        "dd": 54.05,
+        "equity1": 6455.69,
+        "min_eq": 500.0,
+        "blew": false,
+        "blew_day": null,
+        "peak": 6836.26
+      },
+      "365d": {
+        "n": 296,
+        "win": 57.09,
+        "pnl": 6449.44,
+        "dd": 90.83,
+        "equity1": 6949.44,
+        "min_eq": 97.58,
+        "blew": false,
+        "blew_day": null,
+        "peak": 7330.02
+      },
+      "gates": {
+        "kinds_allow": [
+          "crush_short_lose"
+        ],
+        "bj_hour_allow": [
+          0,
+          1
+        ],
+        "min_disp": 0.08,
+        "min_vol": 20000000.0,
+        "min_abs_ret": 0.03,
+        "max_abs_ret": 0.3,
+        "skip_btc_up": false
+      },
+      "top_n": 3
+    }
+  ]
+}

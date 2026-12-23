@@ -1,0 +1,39 @@
+# OKXUAI live box-dense trader — systemd unit template
+#
+# Install on Linux VPS:
+#   1. Copy project to /opt/okxuai (or edit paths below)
+#   2. python3 -m venv /opt/okxuai/.venv && .venv/bin/pip install -r requirements.txt
+#   3. Put secrets in /opt/okxuai/.env  (CONFIRM_LIVE=yes, API keys, MAX_MARGIN_USDT=300)
+#   4. sudo cp deploy/okxuai-live.service /etc/systemd/system/
+#   5. sudo systemctl daemon-reload
+#   6. sudo systemctl enable --now okxuai-live
+#   7. journalctl -u okxuai-live -f
+#
+# Bind OKX API key to this server's public IP before going live.
+
+[Unit]
+Description=OKXUAI XAU box-dense live trader (TP6 + box SL)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=okxuai
+Group=okxuai
+WorkingDirectory=/opt/okxuai
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/opt/okxuai/.env
+ExecStart=/opt/okxuai/.venv/bin/python /opt/okxuai/scripts/run_live_box.py --poll 20
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=45
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/okxuai/runs /opt/okxuai/data /opt/okxuai/.env
+
+[Install]
+WantedBy=multi-user.target
