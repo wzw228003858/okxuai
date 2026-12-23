@@ -31,6 +31,8 @@ _pycdc.zip
 # python
 __pycache__/
 *.py[cod]
+*.bak
+*.corrupt_bak
 .venv/
 venv/
 *.egg-info/

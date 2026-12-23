@@ -1,69 +1,116 @@
-# okxuai — XAU 永续官方网格（先模拟后实盘）
+<div align="center">
 
-OKX `contract_grid` 策略跑手，标的默认 `XAU-USDT-SWAP`，中性 / 2x。
+<img src="docs/assets/logo.png" alt="OKXUAI" width="112" />
 
-## 模式
+# OKXUAI
 
-| `OKX_MODE` | 说明 |
-|------------|------|
-| `demo` | OKX 模拟盘（`x-simulated-trading: 1`），需**模拟盘专用** API Key |
-| `paper` | 本地纸面闭环（真实公开行情，不下交易所单）— 无 demo Key 时 `loop` 会自动回退 |
-| `live` | 实盘；必须 `CONFIRM_LIVE=yes` 且你明确确认后才下单 |
+**面向 OKX 永续合约的自动化交易系统**
 
-## 配置
+全市场选币 · 多账号协同执行 · 回测与实盘同一套规则
 
-1. 复制 `.env.example` → `.env`
-2. 模拟盘：填 `OKX_API_KEY/SECRET/PASSPHRASE`（在 OKX **模拟交易** 环境创建）
-3. 实盘密钥可先放 `OKX_LIVE_API_*`，`CONFIRM_LIVE=no`
+[English](README_EN.md) · [申请简介](docs/APPLICATION.md) · [安全说明](SECURITY.md)
 
-> 实盘 Key 不能用于模拟盘（会 401: APIKey does not match current environment）。
+</div>
 
-## 实盘自动下单（箱体密单 TP=6）
+## 项目简介
 
-1. `.env` 中 `OKX_MODE=live` 且 **`CONFIRM_LIVE=yes`**
-2. 设置 `MAX_MARGIN_USDT`（默认 300）与 `LEVER`（当前 20）
-3. 启动：
+OKXUAI 是一套运行在 OKX USDT 永续合约上的程序化交易系统。它在北京时间整点扫描全市场合约，按当时的流动性筛出候选池，再从涨跌幅榜中选出标的并自动下单。持仓期间持续监控止损、移动止损和过程出场，并通过本地图表查看榜单、持仓和成交。
 
-```bash
-python scripts/run_live_box.py          # 单实例锁 + 预检 + 每 20s
-python scripts/run_live_box.py --once
-python scripts/run_live_box.py --dry-run --once
+系统由三部分组成：
+
+- **行情与选币**：全市场 USDT 永续合约，整点冻结榜单，按过去 24 小时成交额取流动性前 250，再在池内按开盘相对涨跌幅排序。
+- **执行**：一个实盘进程管理多个账号。正手账号按同一份计划开仓，反手账号对同一标的做反向成交。
+- **研究与回测**：回测与实盘共用选币、仓位和出场规则，用复利权益评估策略，便于在上线前核对可执行结果。
+
+当前主策略是 **D 打板**：北京时间 0 点和 1 点开仓，无固定止盈，以硬止损和移动止损管理持仓。
+
+## 核心能力
+
+| 能力 | 说明 |
+| --- | --- |
+| 全市场选币 | 覆盖交易所当前可交易的 USDT 永续合约，新币只要当时有行情即可进入候选 |
+| 整点冻榜 | 北京时间整点冻结榜单，盘中补仓沿用该小时榜单 |
+| 多账号 | 一个进程管理多个账号，共用同一份开仓计划 |
+| 正手与反手 | `D_*` 正手，`A_*` 挂进同一进程并反向成交 |
+| 出场管理 | 硬止损、移动止损，以及针对特定持仓形态的过程出场 |
+| 风控 | 单币止损冷却、资金费过滤、复利仓位、保险柜仓位 |
+| 回测 | 使用历史 K 线回放，细周期判定止损与移动止损的先后顺序 |
+| 图表 | 本地图表查看榜单、持仓和成交 |
+| 部署 | Python 源码运行，或打包为 Windows 可执行程序 |
+
+## 架构
+
+```text
+OKX 行情 / 交易接口
+        │
+        ▼
+   行情缓存与榜单
+        │
+        ▼
+  选币与开仓计划  ──►  多账号执行  ──►  止损 / 移动止损 / 过程出场
+        │
+        ▼
+   回测引擎与台账
+        │
+        ▼
+      本地图表
 ```
 
-挂单附带 **TP=6** 与 **破箱交易所 SL**；`max_lots` 与 `MAX_MARGIN_USDT×杠杆` 取更严上限。
+| 目录 | 内容 |
+| --- | --- |
+| `src/okxuai/` | 行情客户端、榜单、实盘交易与回测引擎 |
+| `scripts/` | 实盘启动、回测、打包脚本 |
+| `runs/` | 策略参数与台账说明 |
+| `web/` | 图表页面 |
+| `accounts/` | 账号模板。真实密钥放在本地 `*.env`，不入库 |
+| `deploy/` | 部署说明 |
+| `docs/` | 项目说明 |
 
-状态：`runs/live_box_dense_latest.json`、`live_preflight_latest.json`、`live_box_dense.lock`
+## 快速开始
 
-### Linux systemd
-
-见 `deploy/okxuai-live.service`（改路径/用户后 `systemctl enable --now okxuai-live`）。
-
-## 打包 exe
-
-```bash
-build_exe.bat
-# 产物: dist\OKXUAI.exe
-# 把 .env 放在 exe 同目录后双击即可（含「启动实盘自动下单」）
-```
-
-## 命令
+需要 Python 3。
 
 ```bash
 pip install -r requirements.txt
-python scripts/run_grid.py verify
-python scripts/run_grid.py params
-python scripts/run_grid.py create
-python scripts/run_grid.py monitor
-python scripts/run_grid.py stop
-python scripts/run_grid.py loop          # 创建→监控→停止 一整轮
-python scripts/run_grid.py promote-check # 实盘切换检查清单（不下单）
-python scripts/run_chart.py              # 图表 UI
+cp .env.example .env
 ```
 
-## Skills
+在 `.env` 或 `accounts/<账号>.env` 中填入自己的 OKX API 密钥。模板见 `.env.example` 和 `accounts/_example.env`。
 
-已下载到 `skills/`：`okx-cex-bot`、`trend-grid-bot`、`btc-grid-buy-okb`。定参见 `skills/PARAM_NOTES.md`。
+```bash
+python scripts/run_live_D.py
+```
 
-## 跑通记录
+图表默认端口为 `8767`。Windows 打包：
 
-`runs/` 下有 `params_latest.json`、`create_latest.json`、`monitor_latest.json`、`stop_latest.json`、`loop_complete.json`。
+```bash
+python scripts/_pack_live_D.py --no-env --no-state --with-exe
+```
+
+实盘下单需要 `CONFIRM_LIVE=yes`。默认示例配置不会自动使用真实密钥。
+
+## 策略概览
+
+D 打板在北京时间 0 点和 1 点开仓。
+
+1. 读取全市场 USDT 永续合约的 1 小时行情。
+2. 按该小时开盘时可知的过去 24 小时成交额，取流动性前 250。
+3. 在池内按开盘相对涨跌幅排序，并通过流动性与涨跌幅门槛筛选。
+4. 开仓后持续跟踪持仓。硬止损为 10%，移动止损在浮盈达到启动条件后跟随。
+5. 若持仓走出已定义的不利形态，过程出场会提前平仓。
+
+仓位随当前权益复利计算。策略参数在 `runs/recommend_F_D_bj01_ps60_h1div.json`。
+
+回测结果只用于研究，不构成收益承诺。
+
+## 安全
+
+API 密钥只保存在本地环境文件中。仓库不包含真实密钥、账户状态或行情缓存。详见 [SECURITY.md](SECURITY.md)。
+
+## 风险提示
+
+永续合约交易有杠杆风险，可能导致全部保证金损失。本项目用于自动化执行既定规则，不提供投资建议。
+
+## 历史说明
+
+早期黄金网格说明见 [docs/LEGACY_README.md](docs/LEGACY_README.md)。
